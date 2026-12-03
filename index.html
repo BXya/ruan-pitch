@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUAN — 98s Pitch Demo (EN)</title>
+    <style>
+        /* =========================================================
+           SWISS ARCHITECTURAL GRID & INDUSTRIAL DESIGN TOKENS
+           ========================================================= */
+        :root {
+            --bg-canvas: #F4F3EF;
+            --grid-line: #E5E3DB;
+            --ink: #111111;
+            --slate: #64748B;
+            --amber: #EA580C;
+            --amber-gold: #F59E0B;
+            --amber-soft: #FFF7ED;
+            --amber-border: rgba(234, 88, 12, 0.36);
+            --red: #DC2626;
+            --red-soft: #FEF2F2;
+            --red-border: rgba(220, 38, 38, 0.38);
+            --green: #16A34A;
+            --green-soft: #F0FDF4;
+            --green-border: rgba(22, 163, 74, 0.38);
+            --obsidian-crimson: #1C1114;
+            --font-sans: "Inter", "SF Pro Display", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+            --font-mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+            --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-canvas);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Full-Viewport FX Canvas */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            will-change: transform;
+        }
+
+        /* =========================================================
+           TOP HUD BAR
+           ========================================================= */
+        .top-bar {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 12px 24px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--ink);
+            color: var(--bg-canvas);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .brand-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+        }
+
+        .brand-label span {
+            color: var(--slate);
+            font-weight: 600;
+        }
+
+        .scene-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(17, 17, 17, 0.12);
+            box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
+        }
+
+        .scene-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ink);
+            transition: background-color 280ms ease;
+        }
+
+        .scene-counter {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate);
+        }
+
+        .scene-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ctrl-btn {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            border: 1px solid rgba(17, 17, 17, 0.14);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 160ms ease;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--ink);
+            color: var(--bg-canvas);
+            border-color: var(--ink);
+        }
+
+        .ctrl-btn.primary {
+            background: var(--ink);
+            color: var(--bg-canvas);
+            border-color: var(--ink);
+        }
+
+        .ctrl-btn.primary:hover {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .timer-readout {
+            height: 30px;
+            padding: 0 11px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(17, 17, 17, 0.12);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-readout .muted {
+            color: var(--slate);
+            margin-left: 4px;
+        }
+
+        /* =========================================================
+           MAIN 16:9 STAGE CONTAINER
+           ========================================================= */
+        .stage-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 6px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-height: 556px;
+            aspect-ratio: 16 / 9;
+            border-radius: 18px;
+            border: 1px solid rgba(17, 17, 17, 0.14);
+            background: rgba(255, 255, 255, 0.42);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            box-shadow: 0 12px 32px rgba(17, 17, 17, 0.05);
+            overflow: hidden;
+        }
+
+        .coord-tag {
+            position: absolute;
+            top: 12px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            letter-spacing: 0.12em;
+            color: var(--slate);
+            opacity: 0.78;
+            z-index: 6;
+            pointer-events: none;
+        }
+        .coord-left { left: 16px; }
+        .coord-right { right: 16px; }
+
+        /* Generic Scene Layer */
+        .scene-layer {
+            position: absolute;
+            inset: 0;
+            padding: 36px 28px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 420ms var(--ease-cinematic);
+            z-index: 12;
+        }
+
+        .scene-layer.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Common Badges & Typography */
+        .mono-kicker {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--slate);
+        }
+
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .badge-slate { background: rgba(100, 116, 139, 0.14); color: var(--slate); }
+        .badge-red   { background: rgba(220, 38, 38, 0.12); color: var(--red); }
+        .badge-green { background: rgba(22, 163, 74, 0.12); color: var(--green); }
+        .badge-amber { background: rgba(234, 88, 12, 0.14); color: var(--amber); }
+        .badge-amber-solid { background: var(--amber); color: #fff; }
+        .badge-ink   { background: var(--ink); color: #fff; }
+
+        /* =========================================================
+           SCENE 01: ULTRA-CLEAN 5-STEP VISUAL JOURNEY (0s - 12s)
+           ========================================================= */
+        .s1-flow-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .s1-line-bg {
+            position: absolute;
+            top: 44px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: rgba(17, 17, 17, 0.1);
+            z-index: 0;
+        }
+
+        .s1-line-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--ink) 0%, var(--slate) 72%, var(--red) 100%);
+            
+        }
+
+        .s1-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s1-step {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(17, 17, 17, 0.1);
+            border-radius: 16px;
+            padding: 24px 12px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            opacity: 0.24;
+            transform: translateY(10px);
+            transition: all 420ms var(--ease-cinematic);
+        }
+
+        .s1-step.lit {
+            opacity: 1;
+            transform: translateY(0);
+            border-color: var(--ink);
+            box-shadow: 0 10px 24px rgba(17, 17, 17, 0.06);
+        }
+
+        .s1-step.hesitant {
+            border-style: dashed;
+            border-color: var(--slate);
+            background: #F1F5F9;
+        }
+
+        .s1-step.warning {
+            border-color: var(--red);
+            background: var(--red-soft);
+            box-shadow: 0 10px 26px rgba(220, 38, 38, 0.14);
+        }
+
+        .s1-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--bg-canvas);
+            border: 1px solid rgba(17, 17, 17, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+        }
+
+        .s1-step.hesitant .s1-icon { color: var(--slate); background: #E2E8F0; }
+        .s1-step.warning .s1-icon  { color: var(--red); background: #FEE2E2; border-color: var(--red-border); }
+
+        .s1-step-name {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+
+        .s1-step.warning .s1-step-name {
+            color: var(--red);
+        }
+
+        .s1-callout {
+            margin: 34px auto 0;
+            padding: 12px 28px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            border: 1.5px solid rgba(220, 38, 38, 0.65);
+            font-size: clamp(14px, 1.45vw, 17px);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(17, 17, 17, 0.16);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 480ms var(--ease-cinematic);
+        }
+
+        .s1-callout span {
+            color: #FCA5A5;
+        }
+
+        .s1-callout.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           SCENE 02: ALIBABA TRUTH (SUSPICIOUS INVESTIGATIVE NOIR)
+           ========================================================= */
+        #layer-s2 {
+            overflow: hidden;
+        }
+
+        .s2-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(15, 23, 42, 0.15) 100%);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 700ms ease;
+        }
+
+        #layer-s2.active .s2-vignette {
+            opacity: 1;
+        }
+
+        .s2-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.52fr 0.92fr;
+            gap: 22px;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            align-items: stretch;
+            position: relative;
+            z-index: 2;
+        }
+
+        .s2-card {
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 268px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(17, 17, 17, 0.12);
+            box-shadow: 0 6px 20px rgba(17, 17, 17, 0.04);
+            position: relative;
+            transition: transform 680ms var(--ease-cinematic), filter 680ms ease, opacity 680ms ease;
+        }
+
+        .s2-card-center {
+            background: #F6F5F0;
+            color: var(--ink);
+            border: 1.5px solid rgba(17, 17, 17, 0.22);
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+            z-index: 3;
+            transform: translateY(-4px);
+        }
+
+        .s2-card-center::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 10px;
+            background:
+                linear-gradient(to right, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 0 0,
+                linear-gradient(to bottom, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 0 0,
+                linear-gradient(to left, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 100% 0,
+                linear-gradient(to bottom, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 100% 0,
+                linear-gradient(to right, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 0 100%,
+                linear-gradient(to top, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 0 100%,
+                linear-gradient(to left, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 100% 100%,
+                linear-gradient(to top, rgba(180, 83, 9, 0.45) 10px, transparent 10px) 100% 100%;
+            background-repeat: no-repeat;
+            background-size: 10px 1.5px, 1.5px 10px;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        .s2-scanline {
+            position: absolute;
+            top: -30%;
+            left: 0;
+            right: 0;
+            height: 36%;
+            background: linear-gradient(180deg, transparent 0%, rgba(180, 83, 9, 0.08) 65%, rgba(180, 83, 9, 0.22) 100%);
+            border-bottom: 1px solid rgba(180, 83, 9, 0.28);
+            pointer-events: none;
+            animation: s2ScanSweep 4.2s ease-in-out infinite;
+        }
+
+        @keyframes s2ScanSweep {
+            0%   { transform: translateY(0%); opacity: 0; }
+            15%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { transform: translateY(390%); opacity: 0; }
+        }
+
+        .s2-card-right {
+            background: repeating-linear-gradient(
+                -45deg,
+                #EAEEF2,
+                #EAEEF2 8px,
+                #E3E8EE 8px,
+                #E3E8EE 16px
+            );
+            border: 1.5px dashed rgba(100, 116, 139, 0.48);
+            color: var(--slate);
+            transform: scale(0.94) translate(6px, 6px);
+            opacity: 0.78;
+            overflow: hidden;
+        }
+
+        .s2-card-right.shrouded .s2-right-inner {
+            filter: blur(1.3px);
+            opacity: 0.72;
+            transition: filter 700ms ease, opacity 700ms ease;
+        }
+
+        .s2-shadow-q {
+            position: absolute;
+            right: 14px;
+            bottom: 34px;
+            font-family: var(--font-mono);
+            font-size: 68px;
+            font-weight: 900;
+            color: rgba(15, 23, 42, 0.06);
+            line-height: 1;
+            pointer-events: none;
+            animation: s2QuestionPulse 3.2s ease-in-out infinite;
+        }
+
+        @keyframes s2QuestionPulse {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.06); }
+        }
+
+        .s2-stat-block {
+            margin: 10px 0;
+            padding: 13px 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(17, 17, 17, 0.09);
+            position: relative;
+            z-index: 2;
+        }
+
+        .s2-stat-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .s2-stat-num {
+            font-family: var(--font-mono);
+            font-size: clamp(30px, 3.3vw, 40px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .s2-stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .s2-stat-desc {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-top: 6px;
+        }
+
+        .s2-bar-wrap {
+            margin-top: 10px;
+        }
+
+        .s2-bar-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #E2E8F0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .s2-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #B45309;
+            border-radius: 999px;
+            
+        }
+
+        .s2-bar-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--slate);
+        }
+
+        .s2-video-probe {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 11px;
+            border-radius: 8px;
+            background: #ECEAE3;
+            border: 1px solid rgba(17, 17, 17, 0.1);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+            transition: all 360ms ease;
+        }
+
+        .s2-video-probe.denied {
+            background: rgba(220, 38, 38, 0.07);
+            border-color: rgba(220, 38, 38, 0.28);
+            color: #991B1B;
+            animation: s2SubtleGlitch 0.35s ease 1;
+        }
+
+        @keyframes s2SubtleGlitch {
+            0%   { transform: translateX(0); }
+            25%  { transform: translateX(-2px); }
+            50%  { transform: translateX(2px); }
+            75%  { transform: translateX(-1px); }
+            100% { transform: translateX(0); }
+        }
+
+        .s2-probe-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #D97706;
+            display: inline-block;
+            margin-right: 6px;
+            animation: s2Blink 1.1s steps(2, start) infinite;
+        }
+
+        .s2-video-probe.denied .s2-probe-dot {
+            background: var(--red);
+            animation: none;
+        }
+
+        @keyframes s2Blink {
+            to { opacity: 0.2; }
+        }
+
+        .s2-insight {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #334155;
+            line-height: 1.45;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: all 480ms var(--ease-cinematic);
+        }
+
+        .s2-insight.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .s2-pills-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 1120px;
+            margin: 20px auto 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .s2-pill {
+            border-radius: 999px;
+            background: var(--red-soft);
+            border: 1.5px solid var(--red-border);
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--red);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 400ms var(--ease-cinematic);
+        }
+
+        .s2-pill.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           SCENE 03: HIGH-IMPACT MANIFESTO -> MONOLITH SHATTER -> DIRECT HIGHWAY
+           ========================================================= */
+        #layer-s3 {
+            padding: 28px 28px 22px;
+            overflow: hidden;
+        }
+
+        /* ACT 1: Kinetic Darkroom Manifesto Takeover */
+        #s3-statement {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            background:
+                radial-gradient(circle at 50% 44%, rgba(234, 88, 12, 0.22) 0%, rgba(12, 12, 14, 0.96) 62%),
+                #0B0B0E;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px;
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+            transition: opacity 420ms var(--ease-cinematic), transform 520ms var(--ease-cinematic);
+        }
+
+        #s3-statement.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .s3-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--amber-gold);
+            letter-spacing: 0.22em;
+            margin-bottom: 18px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 420ms var(--ease-cinematic);
+        }
+
+        .s3-eyebrow.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .s3-eyebrow::before,
+        .s3-eyebrow::after {
+            content: "";
+            width: 24px;
+            height: 2px;
+            background: var(--amber);
+        }
+
+        .s3-word-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .s3-big-word {
+            font-size: clamp(38px, 5.4vw, 68px);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 0.98;
+            color: #FFFFFF;
+            opacity: 0;
+            transform: translateY(26px) scale(0.92);
+            filter: blur(8px);
+            transition: all 480ms var(--ease-cinematic);
+        }
+
+        .s3-big-word.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .s3-big-word.accent {
+            color: var(--amber-gold);
+            text-shadow: 0 0 36px rgba(245, 158, 11, 0.42);
+        }
+
+        .s3-manifesto-bar {
+            margin-top: 26px;
+            padding: 11px 28px;
+            border-radius: 999px;
+            background: rgba(234, 88, 12, 0.16);
+            border: 1.5px solid rgba(245, 158, 11, 0.65);
+            color: #FEF3C7;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            box-shadow: 0 0 28px rgba(234, 88, 12, 0.25);
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
+            transition: all 460ms var(--ease-cinematic);
+        }
+
+        .s3-manifesto-bar.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ACT 2: Monolithic Obsidian-Crimson Wall */
+        .s3-monolith {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: linear-gradient(155deg, #210F14 0%, #11080B 100%);
+            border: 2.5px solid var(--red);
+            box-shadow:
+                0 22px 50px rgba(17, 8, 11, 0.42),
+                inset 0 0 38px rgba(220, 38, 38, 0.18);
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            overflow: hidden;
+            transition: opacity 220ms ease, transform 260ms var(--ease-cinematic), box-shadow 260ms ease;
+        }
+
+        .s3-monolith.fracturing {
+            border-color: var(--amber-gold);
+            box-shadow:
+                0 0 44px rgba(245, 158, 11, 0.55),
+                inset 0 0 54px rgba(234, 88, 12, 0.42);
+        }
+
+        .s3-arena.cleared .s3-monolith {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .s3-hazard-strip {
+            height: 11px;
+            width: 100%;
+            border-radius: 4px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #DC2626,
+                #DC2626 11px,
+                #160A0D 11px,
+                #160A0D 22px
+            );
+        }
+
+        .s3-wall-title {
+            font-size: clamp(24px, 2.8vw, 34px);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            margin-top: 8px;
+        }
+
+        /* =========================================================
+           SCENE 05: 5-STEP STANDARDIZED SOP PIPELINE
+           ========================================================= */
+        .s5-wrap {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .s5-track-area {
+            position: relative;
+            margin: 26px 0 22px;
+        }
+
+        .s5-track-bg {
+            position: absolute;
+            top: 32px;
+            left: 8%;
+            right: 8%;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(17, 17, 17, 0.1);
+            z-index: 0;
+        }
+
+        .s5-track-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: var(--amber);
+        }
+
+        .s5-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .s5-node {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(17, 17, 17, 0.12);
+            border-radius: 14px;
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.45;
+            transition: all 360ms var(--ease-cinematic);
+        }
+
+        .s5-node.lit {
+            opacity: 1;
+            border-color: var(--amber);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.14);
+        }
+
+        .s5-node.pulse {
+            animation: amberPulse 1.5s infinite;
+            background: var(--amber-soft);
+        }
+
+        @keyframes amberPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.36); }
+            50% { box-shadow: 0 0 0 10px rgba(234, 88, 12, 0); }
+        }
+
+        .s5-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg-canvas);
+            border: 1.5px solid rgba(17, 17, 17, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--slate);
+        }
+
+        .s5-node.lit .s5-num {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #fff;
+        }
+
+        /* =========================================================
+           SCENE 06: MILESTONE ESCROW VAULT
+           ========================================================= */
+        .s6-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.6fr 0.9fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .s6-side {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1.5px solid rgba(17, 17, 17, 0.14);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .s6-vault {
+            background: var(--amber-soft);
+            border: 2px solid var(--amber);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 12px 30px rgba(234, 88, 12, 0.12);
+        }
+
+        .s6-milestones {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .s6-ms {
+            background: #fff;
+            border: 1.5px solid rgba(17, 17, 17, 0.12);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            transition: all 340ms ease;
+        }
+
+        .s6-ms.active {
+            border-color: var(--green);
+            background: var(--green-soft);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           SHARED FACTORY HERO (SCENES 07 & 08)
+           ========================================================= */
+        #factory-hero {
+            position: absolute;
+            top: 50%;
+            left: 82%;
+            width: 24%;
+            height: 70%;
+            transform: translate(-50%, -50%);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid var(--amber);
+            box-shadow: 0 14px 36px rgba(234, 88, 12, 0.14);
+            padding: 22px 24px;
+            z-index: 22;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition:
+                left 820ms var(--ease-cinematic),
+                top 820ms var(--ease-cinematic),
+                width 820ms var(--ease-cinematic),
+                height 820ms var(--ease-cinematic),
+                opacity 480ms var(--ease-cinematic);
+        }
+
+        #factory-hero.s7-mode {
+            opacity: 1;
+            pointer-events: auto;
+            left: 50%;
+            top: 50%;
+            width: 82%;
+            height: 82%;
+        }
+
+        #factory-hero.s8-mode {
+            opacity: 1;
+            pointer-events: auto;
+            left: 50%;
+            top: 15%;
+            width: 58%;
+            height: 17%;
+            padding: 12px 20px;
+        }
+
+        .s7-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .s7-card {
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--amber-border);
+            border-radius: 14px;
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 420ms var(--ease-cinematic);
+        }
+
+        .s7-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .s7-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--amber-soft);
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Scene 08 Lower Stage */
+        #s8-stage {
+            position: absolute;
+            left: 50%;
+            bottom: 6%;
+            transform: translateX(-50%);
+            width: 86%;
+            height: 62%;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 480ms var(--ease-cinematic);
+        }
+
+        #s8-stage.active { opacity: 1; pointer-events: auto; }
+
+        .s8-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 860px;
+        }
+
+        .s8-pillar {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1.5px solid var(--amber-border);
+            border-radius: 16px;
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 460ms var(--ease-cinematic);
+        }
+
+        .s8-pillar.show { opacity: 1; transform: translateY(0); }
+
+        .s8-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--amber-soft);
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .s8-quote {
+            padding: 12px 28px;
+            border-radius: 999px;
+            background: var(--amber);
+            color: #fff;
+            font-size: clamp(12.5px, 1.28vw, 15px);
+            font-weight: 800;
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.28);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 460ms var(--ease-cinematic);
+        }
+
+        .s8-quote.show { opacity: 1; transform: translateY(0); }
+
+        /* =========================================================
+           SCENE 09: CLOSING WORDMARK & SLOGAN
+           ========================================================= */
+        #s9-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 32;
+            background: rgba(244, 243, 239, 0.92);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 640ms var(--ease-cinematic);
+        }
+
+        #s9-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .s9-logo {
+            font-size: clamp(48px, 6.2vw, 76px);
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        .s9-bar {
+            width: 84px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--amber);
+            margin: 16px auto 0;
+        }
+
+        .s9-slogan {
+            margin-top: 26px;
+            max-width: 860px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: all 680ms var(--ease-cinematic);
+        }
+
+        .s9-slogan.show { opacity: 1; transform: translateY(0); }
+
+        .s9-replay {
+            margin-top: 28px;
+            padding: 11px 24px;
+            border-radius: 10px;
+            border: none;
+            background: var(--ink);
+            color: var(--bg-canvas);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 360ms ease;
+        }
+
+        .s9-replay.show { opacity: 1; }
+        .s9-replay:hover { background: var(--amber); transform: translateY(-1px); }
+
+        .subtitle-wrap {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 4px 24px;
+            flex-shrink: 0;
+            transition: opacity 380ms ease;
+        }
+
+        .subtitle-box {
+            min-height: 48px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: var(--bg-canvas);
+            padding: 9px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(17, 17, 17, 0.14);
+        }
+
+        .subtitle-text {
+            font-size: clamp(12px, 1.18vw, 14.5px);
+            font-weight: 500;
+            line-height: 1.48;
+        }
+
+        .footer-bar {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 4px 24px 12px;
+            flex-shrink: 0;
+        }
+
+        .scrubber-shell {
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(17, 17, 17, 0.12);
+            padding: 10px 14px;
+        }
+
+        .scrubber-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 6px;
+        }
+
+        .seg-item {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .seg-rail {
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(17, 17, 17, 0.1);
+            overflow: hidden;
+        }
+
+        .seg-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--amber);
+            border-radius: 999px;
+        }
+
+        .seg-label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--slate);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seg-label.active {
+            color: var(--ink);
+            font-weight: 800;
+        }
+
+        .hint-row {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--slate);
+        }
+
+        kbd {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: var(--bg-canvas);
+            border: 1px solid rgba(17, 17, 17, 0.16);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        #network { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1 }
+        .stage { container-type:size; background:linear-gradient(#faf9f6ed,#faf9f6ed); backdrop-filter:none; -webkit-backdrop-filter:none }
+        #app-shell { will-change:auto }
+        #s9-overlay { backdrop-filter:none; background:#f4f3ef }
+        .s3-big-word { filter:none }
+        #s3-statement:not(.active) { visibility:hidden; transition:opacity 290ms ease, visibility 0s 290ms }
+        #s3-statement.active { visibility:visible }
+        .seg-item { min-width:0; text-align:left; border:0; background:none; color:inherit }
+        button:focus-visible { outline:2px solid var(--amber); outline-offset:3px }
+        .instant *, .instant *::before, .instant *::after { transition:none !important }
+        .s9-replay:not(.show) { visibility:hidden }
+        .scene-layer:not(.active) *, #s8-stage:not(.active) *, .paused *, .paused *::before, .paused *::after { animation-play-state:paused !important }
+        #layer-s3, #layer-s4 { padding:0; text-align:center }
+        .s3-arena { position:absolute; inset:0 }
+        .net-heading { position:absolute; top:9%; width:100%; text-align:center }
+        .net-heading .mono-kicker { color:#b5460a; font-size:clamp(10px,1cqw,12px); letter-spacing:.16em }
+        .net-heading h2 { margin:5px auto 0; font-weight:820; letter-spacing:-.04em; line-height:1.09; font-size:clamp(22px,min(3.5cqw,7cqh),39px) }
+        .s3-arena .net-heading, .visibility-list { opacity:0; transition:opacity .42s }
+        .cleared .net-heading, .cleared .visibility-list { opacity:1 }
+        .peer { position:absolute; top:53%; transform:translateY(-50%); width:20%; display:grid; justify-items:center; gap:3px }
+        .peer.buyer { left:4% } .peer.factory { right:4% }
+        .peer svg { width:clamp(26px,3.2cqw,42px); fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; margin-bottom:5px }
+        .peer h3 { font-size:clamp(19px,2.3cqw,30px); line-height:1.1; letter-spacing:-.035em }
+        .peer span { color:#515967; font-size:clamp(12px,1.16cqw,15px) }
+        .peer small, #s4-sync-badge { font:700 12px var(--font-mono); color:#575f69 }
+        .peer small { margin-top:8px }
+        .peer.online small { color:#b74508 }
+        .peer.online small::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--amber); margin-right:6px }
+        .peer i { position:absolute; top:50%; width:0; height:0 }
+        .buyer i { right:3% } .factory i { left:3% }
+        #globe-box { position:absolute; top:53%; left:50%; width:min(38cqw,54cqh); aspect-ratio:1; transform:translate(-50%,-50%) }
+        .s3-monolith { inset:50% auto auto 50%; width:38%; height:62%; transform:translate(-50%,-50%); z-index:2 }
+        .s3-arena.cleared .s3-monolith { transform:translate(-50%,-50%) scale(1.08); opacity:0; transition-duration:90ms }
+        .visibility-list { position:absolute; bottom:8%; left:0; right:0; display:flex; justify-content:center; gap:3cqw; font-size:clamp(12px,1.18cqw,15px); font-weight:650 }
+        .visibility-list span { opacity:0; transform:translateY(5px); transition:opacity .4s,transform .4s }
+        .visibility-list span.show { opacity:1; transform:none }
+        .visibility-list span::before { content:"✓"; color:#c34c0d; margin-right:7px }
+        .alignment { position:absolute; inset:28% 6% 19%; display:flex; align-items:center; justify-content:space-between }
+        .specs { width:31%; text-align:left; display:grid; gap:min(2cqh,12px); --tone:#b54721 }
+        .specs.mandarin { --tone:#137044 }
+        .specs h3 { display:flex; align-items:baseline; justify-content:space-between; letter-spacing:-.025em; font-size:clamp(17px,1.8cqw,23px); margin-bottom:3px }
+        .specs small { font:650 12px var(--font-mono); color:var(--slate); letter-spacing:0 }
+        .specs > div { position:relative; background:#fff; border:1px solid #cfd1ce; border-radius:10px; padding:0 1.5cqw; display:flex; align-items:center; min-height:clamp(40px,11cqh,60px); font-size:clamp(13px,1.3cqw,17px); font-weight:650; color:#65707c; transition:border-color .3s,color .3s,background .3s }
+        .specs > div.matched { color:var(--tone); border-color:color-mix(in srgb,var(--tone) 58%,white); background:color-mix(in srgb,var(--tone) 4%,white) }
+        .specs > div::after { content:""; width:9px; height:9px; border:3px solid #faf9f6; border-radius:100%; position:absolute; top:50%; transform:translate(50%,-50%); right:0; background:#aaa }
+        .mandarin > div::after { left:0; right:auto; transform:translate(-50%,-50%) }
+        .specs > div.matched::after { background:var(--tone) }
+        #sync-hub { position:absolute; left:50%; top:57%; transform:translate(-50%,-50%); width:clamp(42px,6cqw,74px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:#171717; color:white; font-size:clamp(21px,3cqw,38px); font-weight:900; letter-spacing:-.07em; box-shadow:0 0 0 5px #faf9f6,0 0 0 6px #e7844e }
+        #s4-sync-badge { position:absolute; bottom:8%; left:0; width:100%; font-size:14px }
+        #s4-sync-badge.done { color:#137044 }
+        @container (max-width:700px) {
+            .net-heading h2 { width:90% }
+            .peer { width:24% } .peer.buyer { left:1% } .peer.factory { right:1% }
+            .buyer i { right:-5% } .factory i { left:-5% }
+            .alignment { left:4%; right:4% } .specs { width:34% }
+        }
+        @container (max-width:660px) and (min-height:340px) {
+            .net-heading { top:9% }
+            .net-heading h2 { font-size:clamp(20px,6cqw,28px) }
+            #globe-box { top:44%; width:min(58cqw,32cqh) }
+            .peer { top:72%; width:43%; gap:1px }
+            .peer.buyer { left:4% } .peer.factory { right:4% }
+            .peer svg { display:none }
+            .peer i { left:50%; top:-12px }
+            .peer small { margin-top:1px; font-size:10px }
+            .visibility-list { display:grid; grid-template-columns:1fr 1fr; text-align:left; gap:4px 10px; bottom:4%; width:max-content; margin:auto }
+            .s3-monolith { width:70%; height:27%; top:44% }
+            .s3-wall-title { font-size:20px }
+            .alignment { inset:25% 3% 16% }
+            .specs { width:39%; gap:10px }
+            .specs h3 { font-size:14px; flex-wrap:wrap; gap:4px; height:38px; align-content:end }
+            .specs small { font-size:10px }
+            .specs > div { min-height:clamp(50px,13cqh,76px); font-size:clamp(11px,3.35cqw,15px); padding:6px 9px }
+            #sync-hub { width:34px; font-size:18px; top:58% }
+        }
+        @container (max-height:360px) {
+            .net-heading { top:8% } .net-heading .mono-kicker, .peer svg, .s3-eyebrow { display:none }
+            .net-heading h2 { font-size:clamp(14px,6.5cqh,22px) }
+            .s3-big-word { font-size:clamp(24px,14cqh,45px) }
+            .s3-manifesto-bar { font-size:10px; margin-top:10px; padding:5px 12px }
+            .s3-wall-title { font-size:16px }
+            .visibility-list { bottom:4%; font-size:11px }
+            .alignment { top:22%; bottom:15% }
+            .specs { gap:3px }
+            .specs h3 { font-size:14px; margin:0 }
+            .specs > div { min-height:14cqh; font-size:12px }
+            #s4-sync-badge { bottom:3%; font-size:11px }
+            .peer h3 { font-size:17px } .peer small { font-size:10px }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after { transition:none !important; animation:none !important }
+        }
+
+        /* Keep controls usable while the presentation fits the available height. */
+        #app-shell { height: 100dvh; }
+        .stage { min-width: 0; }
+        .seg-item { min-width: 0; }
+        .seg-label { max-width: 100%; }
+        .s6-vault > div:last-child .badge { display: inline-block; white-space: normal; }
+        #factory-hero { overflow: hidden; }
+        @media (max-width: 960px), (max-height: 650px) {
+            .hint-row, .brand-label span { display: none; }
+            .top-bar, .stage-wrapper, .footer-bar, .subtitle-wrap { padding-inline: 12px; }
+            .subtitle-box { padding: 8px 14px; }
+            .s2-grid, .s6-grid, .s5-grid, .s1-grid, .s7-cards { gap: 8px; }
+            .s2-card, .s6-side, .s6-vault { padding: 12px; }
+            .s2-card { min-height: 0; }
+            .s2-grid { grid-template-columns: minmax(0,1fr) minmax(270px,1.8fr) minmax(0,1fr); }
+            .s2-card > div:first-child, .s2-right-inner > div:first-child,
+            .s6-vault > div:first-child { flex-wrap: wrap; gap: 4px; }
+            .s2-bar-legend { flex-wrap: wrap; gap: 2px; }
+            .s2-pills-row { gap: 6px; margin-top: 10px; }
+            .s2-pill { padding: 7px 5px; font-size: 11px; gap: 4px; }
+            .s5-node, .s7-card { padding: 12px 6px; }
+            .s6-grid { grid-template-columns: minmax(0,1fr) minmax(280px,1.85fr) minmax(0,1fr); }
+            .s6-milestones { gap: 5px; }
+            .s6-ms { padding: 10px 4px; }
+            .s6-side .badge { white-space: normal; }
+            #factory-hero.s7-mode { width: 90%; padding: 15px; }
+            #factory-hero.s8-mode { width: 80%; }
+            #s8-stage { width: 92%; }
+            .s8-pillar { padding: 11px; gap: 9px; }
+            .s8-quote { text-align: center; padding: 9px 16px; }
+        }
+        @media (max-width: 780px), (max-height: 540px) {
+            .scrubber-shell { padding: 3px 6px; }
+            .scrubber-grid { gap: 3px; }
+            .seg-item { justify-content: center; min-height: 35px; }
+            .seg-label { display: none; }
+            .seg-item::after { content: attr(data-number); text-align: center; color: var(--slate); font: 700 11px var(--font-mono); }
+            .seg-item:has(.seg-label.active)::after { color: var(--amber); }
+            .seg-rail { height: 4px; width: 100%; }
+            .brand-label { display: none; }
+            .scene-pill { padding: 5px 8px; gap: 5px; }
+            .top-bar { gap: 5px; }
+            .timer-readout, .ctrl-btn { padding-inline: 7px; }
+            .top-controls { gap: 4px; }
+        }
+        @media (max-width: 660px) and (min-height: 541px), (max-width: 540px) {
+            .top-bar { flex-wrap: wrap; padding-block: 9px 2px; }
+            .brand-label { display: block; }
+            .top-controls { width: 100%; }
+            .ctrl-btn { height: 36px; min-width: 44px; }
+            .timer-readout { margin-left: auto; }
+            .stage { max-height: 700px; }
+            .coord-tag { font-size: 8px; letter-spacing: 0; top: 8px; }
+            .coord-left { left: 10px; }
+            .coord-right { right: 10px; }
+            .subtitle-box { padding: 8px 10px; }
+            .subtitle-text { font-size: 12px; line-height: 1.4; }
+            .footer-bar { padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+            #layer-s1, #layer-s2, #layer-s5, #layer-s6 { padding: 24px 12px 10px; }
+            .s1-flow-wrap, .s2-grid, .s2-pills-row, .s5-wrap, .s6-grid { max-width: 430px; }
+            .s1-grid, .s5-grid { grid-template-columns: 1fr; gap: 7px; }
+            .s1-line-bg, .s5-track-bg { display: none; }
+            .s1-step { flex-direction: row; padding: 7px 14px; border-radius: 12px; }
+            .s1-icon { width: 36px; height: 36px; border-radius: 9px; }
+            .s1-icon svg { width: 20px; height: 20px; }
+            .s1-callout { margin-top: 15px; padding: 10px 14px; border-radius: 12px; max-width: 430px; }
+            .s2-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+            .s2-card-center { grid-row: 2; grid-column: 1/-1; transform: none; }
+            .s2-card-right { transform: none; }
+            .s2-card:not(.s2-card-center) { padding: 9px 6px; text-align: center; }
+            .s2-card:first-child > div:first-child, .s2-right-inner > div:first-child,
+            .s2-card:first-child > div:last-child, .s2-right-inner > div:last-child { display: none !important; }
+            .s2-card:first-child > div:nth-child(2) > div:first-child,
+            .s2-right-inner > div:nth-child(2) > div:first-child { height: 30px !important; width: 30px !important; margin-bottom: 3px !important; }
+            .s2-card:first-child > div:nth-child(2) > div:nth-child(2),
+            .s2-right-inner > div:nth-child(2) > div:nth-child(2) { font-size: 13px !important; }
+            .s2-pills-row { grid-template-columns: 1fr 1fr; }
+            .s2-stat-block { margin: 6px 0; padding: 8px 10px; }
+            .s2-video-probe { padding: 6px; }
+            #s2-probe-code { display: none; }
+            .s5-track-area { margin: 14px 0; }
+            .s5-node { display: grid; grid-template-columns: 34px 1fr; text-align: left; padding: 7px 12px; gap: 2px 10px; }
+            .s5-num { grid-row: span 2; }
+            .s5-wrap > div:last-child { border-radius: 12px !important; }
+            .s6-grid { grid-template-columns: 1fr; }
+            .s6-side { padding: 12px; }
+            .s6-side > .mono-kicker { display: none; }
+            .s6-side > div > div:nth-child(2) { display: inline-block; margin-right: 5px; }
+            .s6-vault { gap: 10px; }
+            #factory-hero.s7-mode { height: 83%; padding: 15px 12px; }
+            #hero-s7-body > div:first-child { justify-content: center !important; }
+            #hero-s7-body > div:first-child > div { flex-direction: column; gap: 6px !important; }
+            #hero-s7-body > div:first-child > span { display: none; }
+            .s7-cards { grid-template-columns: repeat(2, 1fr); }
+            .s7-card { gap: 5px; }
+            #factory-hero.s8-mode { width: 92%; padding: 9px 12px; height: 16%; top: 15%; }
+            #hero-s8-body > .badge { display: none; }
+            #s8-stage { bottom: 4%; height: 69%; }
+            .s8-pillars { grid-template-columns: 1fr; gap: 8px; }
+            .s8-icon { width: 32px; height: 32px; border-radius: 9px; }
+            .s8-icon svg { width: 20px; height: 20px; }
+            .s8-quote { border-radius: 12px; }
+            #s9-overlay { padding: 18px; }
+        }
+        @media (max-width: 660px) and (max-height: 740px) and (min-height: 541px),
+               (max-width: 540px) and (max-height: 740px) {
+            .brand-label, .scene-name, .timer-readout .muted, .coord-tag { display: none; }
+            .top-controls { width: auto; }
+            .top-bar { flex-wrap: nowrap; padding-top: 5px; }
+            .ctrl-btn { height: 32px; min-width: 34px; }
+            .subtitle-text { font-size: 11px; line-height: 1.32; }
+            #layer-s1, #layer-s2, #layer-s5, #layer-s6 { padding: 6px 9px; }
+            .s1-step { padding-block: 4px; }
+            .s2-card:first-child > div:nth-child(2) > div:first-child,
+            .s2-right-inner > div:nth-child(2) > div:first-child, .s2-insight { display: none !important; }
+            .s2-card, .s6-side { padding: 7px; }
+            .s2-card:first-child > div:nth-child(2) > div:last-child,
+            .s2-right-inner > div:nth-child(2) > div:last-child { display: none; }
+            .s2-shadow-q { display: none; }
+            .s2-video-probe { margin: 0; }
+            .s5-node { padding-block: 4px; }
+            .s5-track-area { margin: 7px 0; }
+            .s5-grid { gap: 4px; }
+            .s5-wrap > .mono-kicker { display: none; }
+            .s6-vault { gap: 6px; padding: 8px; }
+            #factory-hero.s7-mode { height: 96%; padding: 8px; }
+            .s7-card { padding: 6px; }
+            .s7-icon { height: 28px; width: 28px; }
+            #factory-hero.s8-mode { top: 10%; }
+            #s8-stage { height: 77%; bottom: 2%; }
+            .s8-pillar, .s8-quote { padding: 6px 9px; }
+            .s8-pillar > div:last-child > div:last-child { line-height: 1.2 !important; }
+        }
+        @media (min-width: 541px) and (max-height: 540px) {
+            .top-bar, .footer-bar, .subtitle-wrap, .stage-wrapper { padding: 2px 9px; }
+            .subtitle-box { min-height: 0; padding: 4px 10px; }
+            .subtitle-text { font-size: 11px; line-height: 1.25; }
+            .seg-item { min-height: 25px; gap: 2px; }
+            .coord-tag, .s2-insight { display: none; }
+            #layer-s1, #layer-s2, #layer-s5, #layer-s6 { padding: 5px 9px; }
+            .s1-step { padding: 10px 5px; gap: 5px; }
+            .s1-icon { width: 40px; height: 40px; }
+            .s1-callout { margin-top: 12px; padding: 5px 12px; }
+            .s2-card { padding: 6px; }
+            .s2-grid { grid-template-columns: minmax(0,1fr) minmax(250px,2fr) minmax(0,1fr); }
+            .s2-card:first-child > div:last-child, .s2-right-inner > div:last-child,
+            .s2-card:not(.s2-card-center) .badge, #s2-probe-code { display: none; }
+            .s2-stat-block { padding: 4px 7px; margin: 3px 0; }
+            .s2-stat-num { font-size: 22px; }
+            .s2-stat-desc, .s2-bar-wrap, .s2-bar-legend { margin-top: 2px; }
+            .s2-video-probe { padding: 3px 7px; margin: 0; }
+            .s2-pills-row { margin-top: 3px; }
+            .s2-pill { padding-block: 3px; }
+            .s5-track-area { margin: 7px 0; }
+            .s5-node { padding: 5px; gap: 3px; }
+            .s5-wrap > .mono-kicker { display: none; }
+            .s6-vault { padding: 7px; gap: 5px; }
+            .s6-side { padding: 6px; }
+            #factory-hero.s7-mode { padding: 7px 12px; height: 94%; }
+            .s7-card { padding: 6px; gap: 3px; }
+            #factory-hero.s8-mode { top: 13%; height: 23%; padding: 4px 12px; }
+            #s8-stage { height: 71%; bottom: 2%; width: 96%; }
+            .s8-pillars { gap: 8px; }
+            .s8-pillar, .s8-quote { padding: 4px 8px; }
+            .s8-icon { width: 30px; height: 30px; }
+            #s9-overlay { padding: 9px; }
+            .s9-logo { font-size: 38px; }
+            .s9-bar, .s9-slogan, .s9-replay { margin-top: 8px; }
+        }
+        @media (min-width: 541px) and (max-height: 350px) {
+            .s8-icon, .s8-quote { display: none; }
+            #s8-stage { justify-content: space-evenly; }
+            .s8-pillar { padding: 5px 10px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Full-screen fracture overlay and the separate stage network -->
+    <canvas aria-hidden="true" id="fx-canvas"></canvas>
+
+    <div id="app-shell">
+        <!-- TOP HUD BAR -->
+        <header class="top-bar">
+            <div class="brand-group">
+                <div class="brand-mark">R.</div>
+                <div class="brand-label">RUAN <span>// 98s PITCH DEMO</span></div>
+            </div>
+
+            <div class="scene-pill">
+                <span id="scene-dot" class="scene-dot"></span>
+                <span id="scene-counter" class="scene-counter">01/09</span>
+                <span id="scene-name" class="scene-name">Buyer Reality</span>
+            </div>
+
+            <div class="top-controls">
+                <button id="btn-speed" class="ctrl-btn" type="button">1.0x</button>
+                <button id="btn-play" class="ctrl-btn primary" type="button" title="Space">❚❚</button>
+                <button id="btn-restart" class="ctrl-btn" type="button" title="R">↺</button>
+                <div class="timer-readout">
+                    <span id="time-current">00:00</span>
+                    <span class="muted">/ 01:38</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN 16:9 STAGE -->
+        <main class="stage-wrapper">
+            <div id="stage" class="stage">
+                <canvas id="network" aria-hidden="true"></canvas>
+                <div class="coord-tag coord-left">LA_HARDWARE // 34.05°N</div>
+                <div class="coord-tag coord-right">PRD_FACTORY // 22.54°N</div>
+
+                <!-- =====================================================
+                     SCENE 01 (0s - 12s): ULTRA-CLEAN 5-STEP VISUAL JOURNEY
+                     ===================================================== -->
+                <section id="layer-s1" class="scene-layer">
+                    <div class="s1-flow-wrap">
+                        <div class="s1-line-bg"><div id="s1-line-fill" class="s1-line-fill"></div></div>
+                        <div class="s1-grid">
+                            <div id="s1-st1" class="s1-step">
+                                <div class="s1-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                                </div>
+                                <div class="s1-step-name">Idea</div>
+                            </div>
+                            <div id="s1-st2" class="s1-step">
+                                <div class="s1-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                </div>
+                                <div class="s1-step-name">CAD</div>
+                            </div>
+                            <div id="s1-st3" class="s1-step">
+                                <div class="s1-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                </div>
+                                <div class="s1-step-name">Order</div>
+                            </div>
+                            <div id="s1-st4" class="s1-step">
+                                <div class="s1-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                </div>
+                                <div class="s1-step-name">Factory?</div>
+                            </div>
+                            <div id="s1-st5" class="s1-step">
+                                <div class="s1-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                </div>
+                                <div class="s1-step-name">Agent</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="s1-callout" class="s1-callout">
+                        Alibaba? <span>Still middlemen.</span> Direct? <span>Zero quality proof.</span>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SCENE 02 (12s - 26s): ALIBABA TRUTH (SUSPICIOUS NOIR)
+                     ===================================================== -->
+                <section id="layer-s2" class="scene-layer">
+                    <div class="s2-vignette"></div>
+
+                    <div class="s2-grid">
+                        <!-- Left: Buyer -->
+                        <div class="s2-card">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span class="mono-kicker">BUYER · LA</span>
+                                <span class="badge badge-slate">Trying Hard</span>
+                            </div>
+                            <div style="margin:auto 0;text-align:center;">
+                                <div style="width:52px;height:52px;border-radius:14px;background:var(--bg-canvas);border:1px solid rgba(17,17,17,0.1);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                </div>
+                                <div style="font-size:17px;font-weight:900;">Overseas Buyer</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:4px;">Thinks they're going direct</div>
+                            </div>
+                            <div style="font-family:var(--font-mono);font-size:10px;color:var(--slate);border-top:1px solid rgba(17,17,17,0.08);padding-top:10px;">
+                                View blocked by middle layer
+                            </div>
+                        </div>
+
+                        <!-- Center: Investigative Data Card with Scanline & Video Probe -->
+                        <div class="s2-card s2-card-center">
+                            <div class="s2-scanline"></div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+                                <span class="mono-kicker">ALIBABA / B2B AUDIT</span>
+                                <span id="s2-status-tag" class="badge badge-slate">Checking...</span>
+                            </div>
+
+                            <div class="s2-stat-block">
+                                <div class="s2-stat-row">
+                                    <span class="s2-stat-label">Industry Data</span>
+                                    <span id="s2-stat-num" class="s2-stat-num">0%</span>
+                                </div>
+                                <div class="s2-stat-desc">Active storefronts are traders or middlemen</div>
+
+                                <div class="s2-bar-wrap">
+                                    <div class="s2-bar-track">
+                                        <div id="s2-bar-fill" class="s2-bar-fill"></div>
+                                    </div>
+                                    <div class="s2-bar-legend">
+                                        <span style="color:#B45309;">● 60%+ Traders / Agents</span>
+                                        <span>○ &lt;40% Direct Factories</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div id="s2-video-probe" class="s2-video-probe">
+                                    <span><span class="s2-probe-dot"></span><span id="s2-probe-text">Requesting live shop-floor video...</span></span>
+                                    <span id="s2-probe-code">REQ_CAM</span>
+                                </div>
+                                <div id="s2-insight" class="s2-insight">
+                                    Sometimes they can't even share a shop-floor video—you may be taking a detour.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Recessed Hidden Acquaintance Factory -->
+                        <div id="s2-card-right" class="s2-card s2-card-right">
+                            <div class="s2-shadow-q">?</div>
+                            <div class="s2-right-inner" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;">
+                                    <span class="mono-kicker">BEHIND THE CURTAIN</span>
+                                    <span class="badge badge-slate">Unseen</span>
+                                </div>
+                                <div style="margin:auto 0;text-align:center;">
+                                    <div style="width:52px;height:52px;border-radius:14px;background:#DDE2E7;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18V9l-5 3V9l-5 3V4H3v16z"/></svg>
+                                    </div>
+                                    <div style="font-size:16px;font-weight:900;color:#475569;">Hidden Sub-Factory</div>
+                                    <div style="font-size:12px;margin-top:4px;">Quietly sub-contracted · Unknown QA</div>
+                                </div>
+                                <div style="font-family:var(--font-mono);font-size:10px;border-top:1px dashed rgba(100,116,139,0.35);padding-top:10px;">
+                                    No live feed · No direct link
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evenly spaced 4-pill warning row -->
+                    <div class="s2-pills-row">
+                        <div id="s2-p1" class="s2-pill"><span>01</span><span>Hidden Cuts</span></div>
+                        <div id="s2-p2" class="s2-pill"><span>02</span><span>Lower Service QA</span></div>
+                        <div id="s2-p3" class="s2-pill"><span>03</span><span>Opaque Process</span></div>
+                        <div id="s2-p4" class="s2-pill"><span>04</span><span>Unclear Pricing</span></div>
+                    </div>
+                </section>
+
+                <section id="layer-s3" class="scene-layer">
+                    <div id="s3-statement">
+                        <div id="s3-eyebrow" class="s3-eyebrow">RUAN</div>
+                        <div class="s3-word-stack">
+                            <div id="s3-w1" class="s3-big-word">Break down</div>
+                            <div id="s3-w2" class="s3-big-word">the middleman</div>
+                            <div id="s3-w3" class="s3-big-word accent">barrier.</div>
+                        </div>
+                        <div id="s3-manifesto-bar" class="s3-manifesto-bar">Connect buyers directly to factories</div>
+                    </div>
+                    <div id="s3-arena" class="s3-arena">
+                        <div class="net-heading"><div class="mono-kicker">RUAN NETWORK</div><h2>Direct access to the factory</h2></div>
+                        <div class="peer buyer">
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6"/><path d="M5 28v-3a8 8 0 0 1 8-8h6a8 8 0 0 1 8 8v3"/></svg>
+                            <h3>Buyer</h3><span>Los Angeles</span>
+                            <small id="s3-left-badge">Isolated</small><i id="buyer-port"></i>
+                        </div>
+                        <div id="globe-box"></div>
+                        <div class="peer factory">
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27V5h6l1 12 9-6v6l10-6v16Z M9 22h2m5 0h2m5 0h2"/></svg>
+                            <h3>Factory</h3><span>Pearl River Delta</span>
+                            <small id="s3-right-badge">Hidden</small><i id="factory-port"></i>
+                        </div>
+                        <div id="s3-monolith" class="s3-monolith">
+                            <div class="s3-hazard-strip"></div>
+                            <div class="s3-wall-title">Middleman</div>
+                            <div class="s3-hazard-strip"></div>
+                        </div>
+                        <div class="visibility-list">
+                            <span id="s3-xr1">Shared specs</span><span id="s3-xr2">Direct quotes</span>
+                            <span id="s3-xr3">Live progress</span><span id="s3-xr4">Quality records</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="layer-s4" class="scene-layer">
+                    <div class="net-heading"><div class="mono-kicker">BILINGUAL ALIGNMENT</div><h2>One set of specs in both languages</h2></div>
+                    <div class="alignment">
+                        <div class="specs english">
+                            <h3>Buyer specs <small>EN</small></h3>
+                            <div id="s4-r1">Tolerance of ±0.05 mm</div>
+                            <div id="s4-r2">Matte finish on ABS</div>
+                            <div id="s4-r3">Check the fit of all 30 sets</div>
+                        </div>
+                        <div id="sync-hub" aria-label="RUAN">R.</div>
+                        <div class="specs mandarin" lang="zh-CN">
+                            <h3 lang="en">Factory specs <small>中文</small></h3>
+                            <div id="s4-g1">公差控制在 ±0.05 mm</div>
+                            <div id="s4-g2">ABS 表面做哑光处理</div>
+                            <div id="s4-g3">30 套逐套实配验证</div>
+                        </div>
+                    </div>
+                    <div id="s4-sync-badge" role="status">0 / 3 specs matched</div>
+                </section>
+
+
+                <!-- =====================================================
+                     SCENE 05 (51s - 62s): 5-STEP STANDARDIZED SOP PIPELINE
+                     ===================================================== -->
+                <section id="layer-s5" class="scene-layer">
+                    <div class="s5-wrap">
+                        <div class="mono-kicker" style="color:var(--amber);">05 · PRODUCTION CHECKPOINTS</div>
+                        <div style="font-size:clamp(18px,2vw,24px);font-weight:900;margin-top:4px;letter-spacing:-0.02em;">Five quality checks from design to delivery</div>
+
+                        <div class="s5-track-area">
+                            <div class="s5-track-bg"><div id="s5-fill" class="s5-track-fill"></div></div>
+                            <div class="s5-grid">
+                                <div id="s5-n1" class="s5-node">
+                                    <div class="s5-num">01</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Design Freeze</div>
+                                    <div style="font-size:11px;color:var(--slate);">Specs &amp; revision locked</div>
+                                </div>
+                                <div id="s5-n2" class="s5-node">
+                                    <div class="s5-num">02</div>
+                                    <div style="font-size:13.5px;font-weight:900;">First Article (FAI)</div>
+                                    <div style="font-size:11px;color:var(--amber);font-weight:700;">Fit video + dimensions</div>
+                                </div>
+                                <div id="s5-n3" class="s5-node">
+                                    <div class="s5-num">03</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Buyer Sign-Off</div>
+                                    <div style="font-size:11px;color:var(--slate);">Approve before batch</div>
+                                </div>
+                                <div id="s5-n4" class="s5-node">
+                                    <div class="s5-num">04</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Batch Production</div>
+                                    <div style="font-size:11px;color:var(--slate);">Remaining 29 units</div>
+                                </div>
+                                <div id="s5-n5" class="s5-node">
+                                    <div class="s5-num">05</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Final QA &amp; Ship</div>
+                                    <div style="font-size:11px;color:var(--slate);">Full evidence trail</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:var(--amber);color:#fff;font-size:12px;font-weight:800;">
+                            Build Unit #1 &amp; verify on video first · Produce the other 29 only after sign-off
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SCENE 06 (62s - 72s): MILESTONE ESCROW & COMPLIANCE
+                     ===================================================== -->
+                <section id="layer-s6" class="scene-layer">
+                    <div class="s6-grid">
+                        <div class="s6-side">
+                            <span class="mono-kicker">BUYER PAYMENT</span>
+                            <div style="margin:auto 0;">
+                                <div style="font-size:17px;font-weight:900;">Overseas Buyer</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:6px;">Pay in USD</div>
+                                <div class="badge badge-ink" style="display:inline-block;margin-top:10px;">Compliant US Invoice</div>
+                            </div>
+                            <span class="mono-kicker">NO WIRE HASSLE</span>
+                        </div>
+
+                        <div class="s6-vault">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span class="mono-kicker" style="color:var(--amber);">RUAN ESCROW VAULT</span>
+                                <span class="badge badge-amber-solid">Transparent 5%–7% Fee</span>
+                            </div>
+
+                            <div class="s6-milestones">
+                                <div id="s6-m1" class="s6-ms">
+                                    <div style="font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--amber);">30%</div>
+                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">Design Freeze</div>
+                                </div>
+                                <div id="s6-m2" class="s6-ms">
+                                    <div style="font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--amber);">40%</div>
+                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">FAI Sign-Off</div>
+                                </div>
+                                <div id="s6-m3" class="s6-ms">
+                                    <div style="font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--amber);">30%</div>
+                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">Final Delivery</div>
+                                </div>
+                            </div>
+
+                            <div style="text-align:center;">
+                                <span class="badge badge-ink" style="padding:7px 16px;border-radius:999px;font-size:11px;">
+                                    Freeze payouts if quality fails · Funds tied directly to SOP
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="s6-side">
+                            <span class="mono-kicker">FACTORY PAYOUT</span>
+                            <div style="margin:auto 0;">
+                                <div style="font-size:17px;font-weight:900;">Certified PRD Factory</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:6px;">Compliant RMB / USD</div>
+                                <div id="s6-ok" class="badge badge-green" style="display:inline-block;margin-top:10px;opacity:0;transition:opacity 300ms;">✓ Zero Default Risk</div>
+                            </div>
+                            <span class="mono-kicker">COMPLIANT SETTLEMENT</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SHARED ELEMENT: CERTIFIED FACTORY HERO (S7 -> S8)
+                     ===================================================== -->
+                <div id="factory-hero">
+                    <!-- Scene 07 Content -->
+                    <div id="hero-s7-body" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div style="display:flex;align-items:center;gap:10px;">
+                                <span style="font-size:19px;font-weight:900;">Certified PRD Factory</span>
+                                <span class="badge badge-amber-solid" style="font-size:11px;padding:4px 10px;">★ RUAN CERTIFIED</span>
+                            </div>
+                            <span class="badge badge-amber">SELLER 1/2</span>
+                        </div>
+
+                        <div style="text-align:center;font-size:clamp(15px,1.65vw,19.5px);font-weight:900;color:var(--ink);">
+                            Once certified, factories turn passive orders into lasting reputation
+                        </div>
+
+                        <div class="s7-cards">
+                            <div id="s7-c1" class="s7-card">
+                                <div class="s7-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                                </div>
+                                <div style="font-size:13.5px;font-weight:800;">No Middleman Cuts</div>
+                            </div>
+                            <div id="s7-c2" class="s7-card">
+                                <div class="s7-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                                </div>
+                                <div style="font-size:13.5px;font-weight:800;">Verified Track Record</div>
+                            </div>
+                            <div id="s7-c3" class="s7-card">
+                                <div class="s7-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                </div>
+                                <div style="font-size:13.5px;font-weight:800;">Public Buyer Reviews</div>
+                            </div>
+                            <div id="s7-c4" class="s7-card">
+                                <div class="s7-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                                <div style="font-size:13.5px;font-weight:800;">Ruan Certified Badge</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scene 08 Top-Anchored Content -->
+                    <div id="hero-s8-body" style="display:none;align-items:center;justify-content:space-between;height:100%;">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div style="width:36px;height:36px;border-radius:10px;background:var(--amber-soft);color:var(--amber);display:flex;align-items:center;justify-content:center;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 20h18V9l-5 3V9l-5 3V4H3v16z"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-size:15px;font-weight:900;">Certified PRD Factory</div>
+                                <div style="font-size:11px;color:var(--slate);">Connected to Ruan's global hardware order network</div>
+                            </div>
+                        </div>
+                        <span class="badge badge-amber-solid">★ RUAN CERTIFIED</span>
+                    </div>
+                </div>
+
+                <!-- =====================================================
+                     SCENE 08 (81s - 90s): SELLER EXPORT CHANNEL
+                     ===================================================== -->
+                <section id="s8-stage">
+                    <div style="font-size:clamp(15px,1.75vw,20px);font-weight:900;text-align:center;letter-spacing:-0.015em;">
+                        When it's affordable and seamless, both sides naturally transact on the platform
+                    </div>
+
+                    <div class="s8-pillars">
+                        <div id="s8-p1" class="s8-pillar">
+                            <div class="s8-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-size:15.5px;font-weight:900;">Better Communication Hub</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:4px;line-height:1.45;">Direct, low-cost access that naturally draws high-intent global orders</div>
+                            </div>
+                        </div>
+                        <div id="s8-p2" class="s8-pillar">
+                            <div class="s8-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-size:15.5px;font-weight:900;">Standardized SOP Oversight</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:4px;line-height:1.45;">Clear rules replace disputes—win direct overseas orders on merit</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="s8-quote" class="s8-quote">
+                        The reward of certification—built on trust, and a new way to build an export channel.
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SCENE 09 (90s - 98s): CLOSING WORDMARK & SLOGAN
+                     ===================================================== -->
+                <section id="s9-overlay">
+                    <div class="s9-logo">RUAN</div>
+                    <div class="s9-bar"></div>
+                    <div id="s9-slogan" class="s9-slogan">
+                        <div style="font-size:clamp(19px,2.25vw,28px);font-weight:900;color:var(--ink);letter-spacing:-0.02em;">
+                            Bridging Language &amp; Networking Barriers for Both Sides
+                        </div>
+                        <div style="font-size:clamp(13.5px,1.4vw,17.5px);font-weight:700;color:var(--amber);margin-top:12px;line-height:1.45;">
+                            No more costly in-house export teams or external sourcing agents—rebuilding global manufacturing with infrastructure.
+                        </div>
+                    </div>
+                    <button id="s9-replay" class="s9-replay" type="button">↺ Replay Demo (R)</button>
+                </section>
+            </div>
+        </main>
+
+        <!-- DEDICATED SUBTITLE BAR -->
+        <section id="subtitle-wrap" class="subtitle-wrap">
+            <div class="subtitle-box">
+                <p id="subtitle-text" class="subtitle-text"></p>
+            </div>
+        </section>
+
+        <!-- 9-SEGMENT CLICKABLE TIMELINE -->
+        <footer class="footer-bar">
+            <div class="scrubber-shell">
+                <div id="scrubber-grid" class="scrubber-grid"></div>
+                <div class="hint-row">
+                    <div>
+                        <kbd>SPACE</kbd> Play / Pause &nbsp;
+                        <kbd>R</kbd> Replay &nbsp;
+                        <kbd>←</kbd> <kbd>→</kbd> Jump Scene &nbsp;·&nbsp; Click a chapter to jump
+                    </div>
+                    <div><span id="play-status"></span></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================
+               MASTER 98-SECOND STORYBOARD & DETERMINISTIC CLOCK
+               ========================================================= */
+            const TOTAL_DURATION = 98;
+
+            const SCENES = [
+                { id: 1, start: 0,  end: 12, short: '01 Reality',    name: 'Buyer Reality',   dot: '#111111', sub: 'From idea, CAD, and pilot order to struggling to find a factory and falling back on sourcing agents—even on Alibaba, you are often still dealing with middlemen with no visibility into quality.' },
+                { id: 2, start: 12, end: 26, short: '02 Alibaba',    name: 'Alibaba Audit',   dot: '#B45309', sub: 'Industry data shows 60%+ of active B2B storefronts are traders or middlemen. Sometimes they cannot even share a live shop-floor video—you may be taking an expensive detour.' },
+                { id: 3, start: 26, end: 39, short: '03 Break Wall', name: 'Break the Wall',  dot: '#EA580C', sub: 'With RUAN, buyers work directly with the factory. Both sides can see the specs, the quote, production progress and quality records.' },
+                { id: 4, start: 39, end: 51, short: '04 Alignment',  name: 'Bilingual Flow',  dot: '#16A34A', sub: 'The buyer writes the specs in English. The factory sees the same tolerances, finish and fit checks in Mandarin.' },
+                { id: 5, start: 51, end: 62, short: '05 Quality',   name: 'Quality Checks',    dot: '#EA580C', sub: 'Every order runs on a strict SOP: Design Freeze → First Article video & measurements → Buyer Sign-Off → Batch Production → Final QA with full evidence.' },
+                { id: 6, start: 62, end: 72, short: '06 Escrow',     name: 'Milestone Escrow',dot: '#EA580C', sub: 'Buyers pay in USD with compliant invoices; funds release at 30% / 40% / 30% SOP milestones. Freeze payouts if quality fails, while factories receive compliant RMB.' },
+                { id: 7, start: 72, end: 81, short: '07 Certified',  name: 'Seller Benefits', dot: '#EA580C', sub: 'Once certified, top factories ditch middleman cuts and build verified track records, public buyer reviews, and a Ruan Certified badge—turning fulfillment into lasting reputation.' },
+                { id: 8, start: 81, end: 90, short: '08 Export Hub', name: 'Export Channel',  dot: '#EA580C', sub: 'When it is affordable and seamless, both sides naturally choose the platform—better communication and SOP oversight build trust and a new export channel.' },
+                { id: 9, start: 90, end: 98, short: '09 Manifesto',  name: 'RUAN Vision',     dot: '#111111', sub: 'RUAN — Bridging language and networking barriers for both sides, replacing costly export departments and sourcing agents with infrastructure.' }
+            ];
+
+            const SPEEDS = [1.0, 1.5, 2.0];
+            let speedIndex = 0;
+            let isPlaying = true;
+            let currentTime = 0;
+            let lastFrameTime = null;
+            let activeSceneId = -1;
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            /* =========================================================
+               CANVAS ENGINE (NETWORK + FULL-SCREEN SHATTER FX)
+               ========================================================= */
+            const canvas = $('fx-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let cw = window.innerWidth;
+            let ch = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                cw = window.innerWidth;
+                ch = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(cw * dpr);
+                canvas.height = Math.floor(ch * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+
+
+            function mulberry32(seed) {
+                return function () {
+                    let t = (seed += 0x6D2B79F5);
+                    t = Math.imul(t ^ (t >>> 15), t | 1);
+                    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
+
+            const SHARD_COUNT = 104;
+            const SPARK_COUNT = 130;
+            const shards = [];
+            const sparks = [];
+            const cracks = [];
+
+
+            function initCanvasAssets() {
+                const rand = mulberry32(202604);
+                const palette = ['#1C1114', '#2A161B', '#3F1D24', '#DC2626', '#991B1B', '#EA580C'];
+
+                for (let i = 0; i < SHARD_COUNT; i++) {
+                    const angle = rand() * Math.PI * 2;
+                    const speed = 260 + rand() * 820;
+                    const size = 14 + rand() * 44;
+                    const sides = 3 + Math.floor(rand() * 3);
+                    const pts = [];
+                    for (let s = 0; s < sides; s++) {
+                        const a = (s / sides) * Math.PI * 2 + (rand() - 0.5) * 0.55;
+                        const r = size * (0.55 + rand() * 0.55);
+                        pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+                    }
+                    shards.push({
+                        ox: (rand() - 0.5) * 0.34,
+                        oy: (rand() - 0.5) * 0.44,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 180,
+                        rot: rand() * Math.PI * 2,
+                        vrot: (rand() - 0.5) * 14,
+                        pts: pts,
+                        color: palette[Math.floor(rand() * palette.length)],
+                        stroke: rand() > 0.55 ? '#F59E0B' : '#DC2626'
+                    });
+                }
+
+                for (let i = 0; i < SPARK_COUNT; i++) {
+                    const angle = rand() * Math.PI * 2;
+                    const speed = 320 + rand() * 1050;
+                    sparks.push({
+                        ox: (rand() - 0.5) * 0.22,
+                        oy: (rand() - 0.5) * 0.32,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 120,
+                        size: 2 + rand() * 4,
+                        color: rand() > 0.4 ? '#F59E0B' : '#FDE68A'
+                    });
+                }
+
+                for (let i = 0; i < 14; i++) {
+                    const baseAngle = (i / 14) * Math.PI * 2 + (rand() - 0.5) * 0.25;
+                    const segs = [];
+                    let lx = 0;
+                    let ly = 0;
+                    for (let step = 0; step < 6; step++) {
+                        const len = 32 + rand() * 54;
+                        const a = baseAngle + (rand() - 0.5) * 1.4;
+                        lx += Math.cos(a) * len;
+                        ly += Math.sin(a) * len;
+                        segs.push({ x: lx, y: ly });
+                    }
+                    cracks.push(segs);
+                }
+
+            }
+
+            // The network lives inside the stage. Its clock is the same one used
+            // for playback, so seeking never changes the topology at a given time.
+            const net = $('network'), g = net.getContext('2d');
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+            const orange = '#e45b13', ink = '#374654', green = '#198253', tau = 2*Math.PI;
+            const sat = x => Math.max(0,Math.min(1,x));
+            const smooth = x => { x=sat(x); return x*x*(3-2*x); };
+            const mix = (a,b,u) => a+(b-a)*u;
+            const randNet = mulberry32(1827);
+            const sphere = Array.from({length:235}, (_,i)=>{
+                const y = 1-2*(i+.5)/235, r=Math.sqrt(1-y*y), a=i*2.39996+.17*randNet();
+                return {x:r*Math.cos(a), y, z:r*Math.sin(a), phase:randNet(), major:i%11===0};
+            });
+            function nearest(points,k,limit) {
+                const edges=[];
+                points.forEach((p,i)=>{
+                    const near=points.map((q,j)=>({j,d:Math.hypot(p.x-q.x,p.y-q.y,(p.z||0)-(q.z||0))}))
+                        .filter(e=>e.j!==i && e.d<limit).sort((a,b)=>a.d-b.d).slice(0,k);
+                    for(const {j} of near) if(i<j) edges.push([i,j]);
+                });
+                return edges;
+            }
+            const mesh = nearest(sphere,6,.32);
+            const field = Array.from({length:116},()=>({x:randNet()*2.2-.1,y:randNet()*1.14-.07,phase:randNet()}));
+            const web = nearest(field,5,.34);
+            function dot(p,r,color,alpha=1,ring=0) {
+                if(alpha<=0 || r<=0) return;
+                g.globalAlpha=sat(alpha); g.beginPath(); g.arc(p.x,p.y,r,0,tau);
+                if(ring){g.strokeStyle=color;g.lineWidth=ring;g.stroke();}
+                else {g.fillStyle=color;g.fill();}
+            }
+            function line(a,b,color,alpha,width=1) {
+                if(alpha<=0) return;
+                g.globalAlpha=sat(alpha); g.strokeStyle=color; g.lineWidth=width;
+                g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+            }
+            // Grow each curved edge once. Only the vertices pulse after a link forms.
+            function arc(a,c,b,u,color,alpha,width=1) {
+                if(u<=0 || alpha<=0) return;
+                const q={x:mix(a.x,c.x,u),y:mix(a.y,c.y,u)};
+                const e={x:mix(q.x,mix(c.x,b.x,u),u),y:mix(q.y,mix(c.y,b.y,u),u)};
+                g.globalAlpha=sat(alpha);g.strokeStyle=color;g.lineWidth=width;
+                g.beginPath();g.moveTo(a.x,a.y);g.quadraticCurveTo(q.x,q.y,e.x,e.y);g.stroke();
+            }
+            function beacon(p,color,t,s=1,alpha=1) {
+                const u=t-Math.floor(t);
+                dot(p,(8+21*u)*s,color,.52*(1-u)*alpha,1.2);
+                dot(p,10*s,color,.13*alpha);dot(p,6*s,'#fff',alpha);
+                dot(p,4.4*s,color,alpha);dot(p,7.5*s,color,alpha*.8,1);
+            }
+            function drawSphere(o,r,t,age,muted=false) {
+                const a=.25+t*.105, co=Math.cos(a),si=Math.sin(a);
+                const pts=sphere.map(p=>{
+                    const x=p.x*co+p.z*si, z=p.z*co-p.x*si, y=p.y;
+                    const reveal=smooth((age-.56*Math.abs(x)-.24*p.phase)/.65);
+                    const k=r*(.91+.09*reveal);
+                    return {x:o.x+k*(x*.949-y*.316),y:o.y+k*(y*.949+x*.316),z,reveal};
+                });
+                const opacity=muted ? .43 : 1;
+                dot(o,r,ink,.15*smooth(age)*opacity,.8);
+                for(const [i,j] of mesh) {
+                    const p=pts[i],q=pts[j],z=(p.z+q.z)/2;
+                    const hot=(i%11===0 || j%11===0) && z>0;
+                    line(p,q,hot?orange:ink,Math.min(p.reveal,q.reveal)*opacity*(z<0?.075:.21+.17*z),hot?1.15:.75);
+                }
+                pts.forEach((p,i)=>{
+                    const v=sphere[i], hot=v.major && p.z>0;
+                    const wave=.5+.5*Math.sin(t*2.1+v.phase*tau);
+                    const alpha=p.reveal*opacity*(p.z<0?.2:.86);
+                    dot(p,hot?2.7+wave:1.1+.8*p.z,hot?orange:ink,alpha);
+                    if(hot) dot(p,5+wave*4,orange,alpha*(.48-.28*wave),1);
+                });
+                return pts;
+            }
+            function networkScene(box,t) {
+                const age=t-31.8, clock=reduced.matches?2:age;
+                const pos=id=>anchor(id,box);
+                const a=pos('buyer-port'),b=pos('factory-port'),o=pos('globe-box');
+                const r=$('globe-box').getBoundingClientRect().width/2;
+                const compact=a.y>o.y+r, k=Math.min(1,r/115);
+                const pts=drawSphere(o,r,clock,age);
+                // Both endpoints discover peers independently across the globe.
+                for(const [side,port,ids] of [[-1,a,[44,99,154,203]],[1,b,[22,77,132,187]]]) {
+                    ids.forEach((id,i)=>{
+                        const p=pts[id], u=smooth((age-.34-i*.14)/.84);
+                        const c=compact?{x:port.x+side*r*(.26+i*.06),y:mix(port.y,p.y,.66)}
+                            :{x:mix(port.x,p.x,.48),y:o.y+r*[-1.12,-.39,.93,.6][i]};
+                        arc(port,c,p,u,ink,.29,.9);
+                        if(u>.96) dot(p,2.7,ink,.65);
+                    });
+                }
+                // Two ends of a single arch meet above the mesh, then hold.
+                const apex={x:o.x,y:o.y-r*.54};
+                for(const [i,p] of [a,b].entries()){
+                    const u=smooth((age-.72)/1.12);
+                    const c={x:mix(p.x,o.x,compact?.07:.43),y:apex.y};
+                    arc(p,c,apex,u,orange,.98,1.9);
+                    beacon(p,orange,clock*.48+i*.12,.65+.35*k,smooth(age/.45));
+                }
+                if(age>1.8) beacon(apex,orange,clock*.48,.85,smooth((age-1.8)/.24));
+            }
+            const matchesAt=[1.5,3.6,5.7];
+            function alignmentScene(box,t) {
+                const dt=t-39,clock=reduced.matches?0:dt;
+                const hub=anchor('sync-hub',box);
+                const radius=Math.min(box.width*.115,box.height*.184);
+                const settle=reduced.matches ? 1 : smooth(dt/.62);
+                const from=anchor('globe-box',box);
+                const initialRadius=$('globe-box').getBoundingClientRect().width/2;
+                const center={x:mix(from.x,hub.x,settle),y:mix(from.y,hub.y,settle)};
+                drawSphere(center,mix(initialRadius,radius,settle),reduced.matches?2:clock+7.2,3,true);
+                matchesAt.forEach((at,i)=>{
+                    for(const side of [-1,1]) {
+                        const p=anchor('s4-'+(side<0?'r':'g')+(i+1),box,side<0?1:0);
+                        const c={x:mix(p.x,hub.x,.46),y:p.y+(i-1)*radius*.22};
+                        const color=side<0?'#bd5327':green;
+                        arc(p,c,hub,settle,ink,.22,.95);
+                        const u=smooth((dt-at+.72)/.72);
+                        arc(p,c,hub,u,color,.86,1.65);
+                        if(u===1) dot(p,10+3*Math.sin(clock*2+i),color,.3,1);
+                    }
+                });
+            }
+            function anchor(id,box,fx=.5) {
+                const r=$(id).getBoundingClientRect();
+                return {x:r.left-box.left+r.width*fx,y:r.top-box.top+r.height*.5};
+            }
+            function backgroundWeb(w,h,t) {
+                const clock=reduced.matches?0:t-51;
+                const pts=field.map(p=>({
+                    x:w*(p.x/2+.009*Math.sin(clock*.32+tau*p.phase)),
+                    y:h*(p.y+.019*Math.cos(clock*.26+tau*p.phase)),
+                    weight:sat((Math.hypot(p.x-1,(p.y-.5)*1.55)-.47)*2.1)*smooth((t-51)/.8)
+                }));
+                for(const [i,j] of web) line(pts[i],pts[j],ink,.19*Math.min(pts[i].weight,pts[j].weight),.8);
+                pts.forEach((p,i)=>{
+                    const hot=i%6===0;
+                    dot(p,hot?2.6:1.55,hot?orange:ink,p.weight*(hot?.86:.46));
+                    if(hot) dot(p,7+3*Math.sin(clock*1.7+i),orange,p.weight*.27,1);
+                });
+            }
+            let netVisible=false;
+            function renderNetwork(t) {
+                if(t<31.8 || t>=90) {
+                    if(netVisible) g.clearRect(0,0,net.width,net.height);
+                    netVisible=false;return;
+                }
+                const box=net.getBoundingClientRect(),w=box.width,h=box.height;
+                if(!w || !h) return;
+                const width=Math.round(w*dpr),height=Math.round(h*dpr);
+                if(net.width!==width || net.height!==height){net.width=width;net.height=height;}
+                g.setTransform(width/w,0,0,height/h,0,0);g.clearRect(0,0,w,h);
+                g.lineCap='round';netVisible=true;
+                if(t<39) networkScene(box,t);
+                else if(t<51) alignmentScene(box,t);
+                else backgroundWeb(w,h,t);
+            }
+
+
+            let fxVisible=false;
+            function renderCanvas(t) {
+                if (!canvas || !ctx) return;
+                renderNetwork(t);
+                const showFX=(t>=12 && t<26) || (!reduced.matches && t>=30.8 && t<34.2);
+                if(fxVisible || showFX) ctx.clearRect(0, 0, cw, ch);
+                fxVisible=showFX;
+                if(!showFX) {
+                    $('s3-monolith').style.translate='';
+                    canvas.style.zIndex='2';
+                    return;
+                }
+
+                const stageEl = $('stage');
+                const rect = stageEl ? stageEl.getBoundingClientRect() : { left: 0, top: 0, width: cw, height: ch };
+                const wall = t>=30.8 ? $('s3-monolith') : null;
+                const cx = rect.left + rect.width * 0.5;
+                const cy = wall ? rect.top + wall.offsetTop : rect.top + rect.height * 0.5;
+
+                // Full-screen shatter window in Scene 03: 30.8s -> 34.2s (impact at 31.8s)
+                const inShatter = t >= 30.8 && t <= 34.2;
+                canvas.style.zIndex = inShatter ? '60' : '2';
+
+                const shell = $('s3-monolith');
+                if (inShatter) {
+                    const st = t - 30.8;
+                    const scale = Math.min(1,rect.width/900,rect.height/400);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(rect.left,rect.top,rect.width,rect.height,18);
+                    ctx.clip();
+                    if (st < 1.0) {
+                        const p = Math.min(1, st / 0.95);
+                        ctx.save();
+                        ctx.translate(cx, cy);
+                        ctx.scale(scale,scale);
+
+                        // Glowing core charge-up at impact center
+                        const coreGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, 28 + p * 90);
+                        coreGrad.addColorStop(0, 'rgba(254, 243, 199, ' + (p * 0.9) + ')');
+                        coreGrad.addColorStop(0.5, 'rgba(245, 158, 11, ' + (p * 0.45) + ')');
+                        coreGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+                        ctx.fillStyle = coreGrad;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 28 + p * 90, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.strokeStyle = '#FDE68A';
+                        ctx.lineWidth = 3.0;
+                        ctx.shadowColor = '#EA580C';
+                        ctx.shadowBlur = 20;
+
+                        cracks.forEach(function (segs) {
+                            const count=p*segs.length;
+                            ctx.beginPath();
+                            ctx.moveTo(0, 0);
+                            for (let i=0;i<count;i++) {
+                                const prev=i?segs[i-1]:{x:0,y:0}, u=sat(count-i);
+                                ctx.lineTo(mix(prev.x,segs[i].x,u)*.91,mix(prev.y,segs[i].y,u)*.91);
+                            }
+                            ctx.stroke();
+                        });
+                        ctx.restore();
+
+                        const shake = p * 6;
+                        if (shell) {
+                            shell.style.translate = (Math.sin(st * 110) * shake) + 'px ' + (Math.cos(st * 95) * shake) + 'px';
+                        }
+                    } else {
+                        const et = st - 1.0;
+                        const gravity = 960;
+
+                        shell.style.translate='';
+                        if (et < 0.38) {
+                            const alpha = (1 - et / 0.38) * 0.85;
+                            ctx.fillStyle = 'rgba(255, 247, 237, ' + alpha.toFixed(3) + ')';
+                            ctx.fillRect(0, 0, cw, ch);
+                        }
+
+                        // Dual shockwave rings
+                        if (et < 0.95) {
+                            const rp = et / 0.95;
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, 36 + rp * Math.max(cw, ch) * 0.72, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(245, 158, 11, ' + ((1 - rp) * 0.9) + ')';
+                            ctx.lineWidth = 8 * (1 - rp);
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, 18 + rp * Math.max(cw, ch) * 0.45, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(254, 243, 199, ' + ((1 - rp) * 0.75) + ')';
+                            ctx.lineWidth = 3 * (1 - rp);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+
+                        const fade = 1-smooth((et-.42)/.96);
+                        shards.forEach(function (s) {
+                            const x = cx + s.ox * rect.width + s.vx * et * 1.1 * scale;
+                            const y = cy + s.oy * rect.height + scale*(s.vy * et * 1.1 + 0.5 * gravity * et * et);
+                            if (y > ch + 120 || x < -120 || x > cw + 120) return;
+
+                            ctx.save();
+                            ctx.globalAlpha = fade;
+                            ctx.translate(x, y);
+                            ctx.rotate(s.rot + s.vrot * et);
+                            ctx.scale(scale*Math.cos(et*s.vrot*.7),scale);
+                            ctx.beginPath();
+                            s.pts.forEach(function (pt, idx) {
+                                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                                else ctx.lineTo(pt.x, pt.y);
+                            });
+                            ctx.closePath();
+                            ctx.fillStyle = s.color;
+                            ctx.fill();
+                            ctx.strokeStyle = s.stroke;
+                            ctx.lineWidth = 1.25;
+                            ctx.stroke();
+                            ctx.restore();
+                        });
+
+                        sparks.forEach(function (sp) {
+                            const x = cx + sp.ox * rect.width + sp.vx * et * 1.15;
+                            const y = cy + sp.oy * rect.height + sp.vy * et * 1.15 + 0.5 * (gravity * 0.65) * et * et;
+                            const spAlpha = Math.max(0, 1 - et / 1.85);
+                            if (spAlpha <= 0) return;
+                            ctx.save();
+                            ctx.globalAlpha = spAlpha;
+                            ctx.fillStyle = sp.color;
+                            ctx.beginPath();
+                            ctx.arc(x, y, sp.size, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        });
+                    }
+                    ctx.restore();
+                    return;
+                } else if (shell) {
+                    shell.style.translate = '';
+                }
+
+                // Scene 02 (12s - 26s): Suspicious detour dashed arc behind/under the curtain
+                if (t >= 12 && t < 26) {
+                    const dt = t - 12;
+                    const startX = rect.left + rect.width * 0.2;
+                    const endX = rect.left + rect.width * 0.82;
+                    const baseY = rect.top + rect.height * 0.44;
+                    const ctrlY = rect.top + rect.height * 0.68;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(startX, baseY);
+                    ctx.quadraticCurveTo(cx, ctrlY, endX, baseY);
+                    ctx.setLineDash([7, 7]);
+                    ctx.lineDashOffset = -dt * 28;
+                    ctx.strokeStyle = 'rgba(180, 83, 9, 0.32)';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    const u = (dt * 0.22) % 1;
+                    const inv = 1 - u;
+                    const px = inv * inv * startX + 2 * inv * u * cx + u * u * endX;
+                    const py = inv * inv * baseY + 2 * inv * u * ctrlY + u * u * baseY;
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = 'rgba(220, 38, 38, 0.65)';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                    return;
+                }
+
+            }
+
+            /* =========================================================
+               TIMELINE UI BUILDER & HELPERS
+               ========================================================= */
+            function buildScrubber() {
+                const grid = $('scrubber-grid');
+                if (!grid) return;
+                grid.innerHTML = '';
+                SCENES.forEach(function (s) {
+                    const item = document.createElement('button');
+                    item.type='button';
+                    item.dataset.number=String(s.id).padStart(2,'0');
+                    item.title=s.name+' · '+formatTime(s.start);
+                    item.setAttribute('aria-label',item.title);
+                    item.className = 'seg-item';
+                    item.addEventListener('click', function () {
+                        seekTo(s.start);
+                    });
+                    item.innerHTML =
+                        '<div class="seg-rail"><div id="seg-fill-' + s.id + '" class="seg-fill"></div></div>' +
+                        '<div id="seg-label-' + s.id + '" class="seg-label">' + s.short + '</div>';
+                    grid.appendChild(item);
+                });
+            }
+
+            function formatTime(sec) {
+                const s = Math.max(0, Math.floor(sec));
+                const mm = String(Math.floor(s / 60)).padStart(2, '0');
+                const ss = String(s % 60).padStart(2, '0');
+                return mm + ':' + ss;
+            }
+
+            function getSceneAt(t) {
+                for (let i = 0; i < SCENES.length; i++) {
+                    if (t < SCENES[i].end) return SCENES[i];
+                }
+                return SCENES[SCENES.length - 1];
+            }
+
+            function hideAllLayers() {
+                ['layer-s1', 'layer-s2', 'layer-s3', 'layer-s4', 'layer-s5', 'layer-s6'].forEach(function (id) {
+                    const el = $(id);
+                    if (el) el.classList.remove('active');
+                });
+                const s3Stmt = $('s3-statement');
+                if (s3Stmt) s3Stmt.classList.remove('active');
+                const hero = $('factory-hero');
+                if (hero) hero.classList.remove('s7-mode', 's8-mode');
+                const s8Stage = $('s8-stage');
+                if (s8Stage) s8Stage.classList.remove('active');
+                const s9Overlay = $('s9-overlay');
+                if (s9Overlay) s9Overlay.classList.remove('active');
+            }
+
+            /* =========================================================
+               DETERMINISTIC SCENE RENDERER (0s -> 98s)
+               ========================================================= */
+            function setText(id, val) {
+                const el = $(id);
+                if (el && el.textContent !== val) el.textContent = val;
+            }
+
+            function renderState(t) {
+                const scene = getSceneAt(t);
+
+                if (scene.id !== activeSceneId) {
+                    hideAllLayers();
+                    activeSceneId = scene.id;
+                    for (const item of $('scrubber-grid').children) {
+                        if (+item.dataset.number===scene.id) item.setAttribute('aria-current','step');
+                        else item.removeAttribute('aria-current');
+                    }
+                    const layers=['layer-s1','layer-s2','layer-s3','layer-s4','layer-s5','layer-s6','factory-hero','s8-stage','s9-overlay'];
+                    layers.forEach((id,i)=>$(id).inert=!(scene.id===i+1 || (i===6 && scene.id===8)));
+                    setText('scene-counter', String(scene.id).padStart(2, '0') + '/09');
+                    setText('scene-name', scene.name);
+                    const dotEl = $('scene-dot');
+                    if (dotEl) dotEl.style.backgroundColor = scene.dot;
+                    setText('subtitle-text', scene.sub);
+                }
+                setText('time-current', formatTime(t));
+                const subWrap = $('subtitle-wrap');
+                if (subWrap) subWrap.style.opacity = '1';
+
+                SCENES.forEach(function (s) {
+                    const fill = $('seg-fill-' + s.id);
+                    const label = $('seg-label-' + s.id);
+                    if (!fill || !label) return;
+                    let pct = 0;
+                    if (t >= s.end) pct = 100;
+                    else if (t > s.start) pct = ((t - s.start) / (s.end - s.start)) * 100;
+                    fill.style.width = pct.toFixed(1) + '%';
+                    label.classList.toggle('active', s.id === scene.id);
+                });
+
+
+
+                // SCENE 01 (0s - 12s): Buyer's 5-step journey
+                if (t < 12) {
+                    $('layer-s1').classList.add('active');
+                    const dt = t;
+                    const fillPct = sat((dt-.4)/5.6)*100;
+                    $('s1-line-fill').style.width = fillPct + '%';
+
+                    $('s1-st1').classList.toggle('lit', dt >= 0.4);
+                    $('s1-st2').classList.toggle('lit', dt >= 1.8);
+                    $('s1-st3').classList.toggle('lit', dt >= 3.2);
+
+                    const st4 = $('s1-st4');
+                    st4.classList.toggle('lit', dt >= 4.6);
+                    st4.classList.toggle('hesitant', dt >= 4.6);
+
+                    const st5 = $('s1-st5');
+                    st5.classList.toggle('lit', dt >= 6.0);
+                    st5.classList.toggle('warning', dt >= 6.0);
+
+                    $('s1-callout').classList.toggle('show', dt >= 7.6);
+                    return;
+                }
+
+                // SCENE 02 (12s - 26s): Suspicious Investigative Alibaba Truth
+                if (t < 26) {
+                    $('layer-s2').classList.add('active');
+                    const dt = t - 12;
+
+                    const countProgress = Math.min(1, Math.max(0, (dt - 0.3) / 1.4));
+                    const easedCount = 1 - Math.pow(1 - countProgress, 3);
+                    const numVal = Math.round(easedCount * 60);
+                    setText('s2-stat-num', countProgress >= 1 ? '60%+' : numVal + '%');
+
+                    $('s2-bar-fill').style.width = numVal + '%';
+
+                    const denied = dt >= 2.2;
+                    const probe = $('s2-video-probe');
+                    probe.classList.toggle('denied', denied);
+                    setText('s2-probe-text', denied
+                        ? 'Cannot provide shop-floor video · Signal blocked'
+                        : 'Requesting live shop-floor video...');
+                    setText('s2-probe-code', denied ? 'NO_FEED' : 'REQ_CAM');
+
+                    const statusTag = $('s2-status-tag');
+                    setText('s2-status-tag',denied ? 'Source Unverified' : 'Verifying...');
+                    statusTag.className = denied ? 'badge badge-red' : 'badge badge-slate';
+
+                    $('s2-card-right').classList.toggle('shrouded', denied);
+                    $('s2-insight').classList.toggle('show', dt > 2.6);
+
+                    $('s2-p1').classList.toggle('show', dt > 3.6);
+                    $('s2-p2').classList.toggle('show', dt > 5.6);
+                    $('s2-p3').classList.toggle('show', dt > 7.6);
+                    $('s2-p4').classList.toggle('show', dt > 9.6);
+                    return;
+                }
+
+                // SCENE 03 (26s - 39s): Manifesto, fracture and direct connection
+                if (t < 39) {
+                    $('layer-s3').classList.add('active');
+                    const dt = t - 26;
+
+                    // Act 1 (0s -> 4.4s): Kinetic Darkroom Manifesto
+                    const showStatement = dt < 4.4;
+                    $('s3-statement').classList.toggle('active', showStatement);
+                    $('s3-eyebrow').classList.toggle('show', showStatement);
+                    $('s3-w1').classList.toggle('show', showStatement);
+                    $('s3-w2').classList.toggle('show', dt >= .65 && showStatement);
+                    $('s3-w3').classList.toggle('show', dt >= 1.35 && showStatement);
+                    $('s3-manifesto-bar').classList.toggle('show', dt >= 2.05 && showStatement);
+
+                    // Act 2 (4.4s -> 5.8s): Monolith under fracture pressure (30.8s -> 31.8s)
+                    const fracturing = t >= 30.8 && t < 31.8;
+                    const cleared = t >= 31.8;
+                    $('s3-monolith').classList.toggle('fracturing', fracturing);
+                    $('s3-arena').classList.toggle('cleared', cleared);
+
+                    const linked=t>=33.64;
+                    for (const side of ['left','right']) {
+                        const id='s3-'+side+'-badge';
+                        setText(id,linked?'Connected':cleared?'Connecting…':side==='left'?'Isolated':'Hidden');
+                        $(id).parentElement.classList.toggle('online',linked);
+                    }
+                    for(let i=1;i<=4;i++) $('s3-xr'+i).classList.toggle('show',t>=33.7+.55*(i-1));
+                    return;
+                }
+
+                if (t < 51) {
+                    $('layer-s4').classList.add('active');
+                    let count=0;
+                    matchesAt.forEach((at,i)=>{
+                        const matched=t-39>=at;
+                        if(matched) count++;
+                        for(const side of ['r','g']) $('s4-'+side+(i+1)).classList.toggle('matched',matched);
+                    });
+                    setText('s4-sync-badge',count===3?'✓ All 3 specs matched':count+' / 3 specs matched');
+                    $('s4-sync-badge').classList.toggle('done',count===3);
+                    return;
+                }
+
+                // SCENE 05 (51s - 62s): 5-Step Standardized Quality Checks
+                if (t < 62) {
+                    $('layer-s5').classList.add('active');
+                    const dt = t - 51;
+                    const pct = sat((dt-.4)/7.4)*100;
+                    $('s5-fill').style.width = pct + '%';
+
+                    $('s5-n1').classList.toggle('lit', dt >= 0.4);
+                    $('s5-n2').classList.toggle('lit', dt >= 2.0);
+                    $('s5-n2').classList.toggle('pulse', dt >= 2.0 && dt < 5.5);
+                    $('s5-n3').classList.toggle('lit', dt >= 4.0);
+                    $('s5-n4').classList.toggle('lit', dt >= 6.0);
+                    $('s5-n5').classList.toggle('lit', dt >= 7.8);
+                    return;
+                }
+
+                // SCENE 06 (62s - 72s): Milestone Escrow Vault
+                if (t < 72) {
+                    $('layer-s6').classList.add('active');
+                    const dt = t - 62;
+                    $('s6-m1').classList.toggle('active', dt >= 1.0);
+                    $('s6-m2').classList.toggle('active', dt >= 3.2);
+                    $('s6-m3').classList.toggle('active', dt >= 5.6);
+                    $('s6-ok').style.opacity = dt >= 6.4 ? '1' : '0';
+                    return;
+                }
+
+                // SCENE 07 (72s - 81s): Shared Factory Hero Centered (Seller Part 1/2)
+                if (t < 81) {
+                    const dt = t - 72;
+                    $('factory-hero').classList.add('s7-mode');
+                    $('hero-s7-body').style.display = 'flex';
+                    $('hero-s8-body').style.display = 'none';
+
+                    $('s7-c1').classList.toggle('show', dt >= 0.9);
+                    $('s7-c2').classList.toggle('show', dt >= 2.0);
+                    $('s7-c3').classList.toggle('show', dt >= 3.1);
+                    $('s7-c4').classList.toggle('show', dt >= 4.2);
+                    return;
+                }
+
+                // SCENE 08 (81s - 90s): Shared Factory Hero Anchored Top + Export Pillars (Seller Part 2/2)
+                if (t < 90) {
+                    const dt = t - 81;
+                    $('factory-hero').classList.add('s8-mode');
+                    $('hero-s7-body').style.display = 'none';
+                    $('hero-s8-body').style.display = 'flex';
+
+                    $('s8-stage').classList.add('active');
+                    $('s8-p1').classList.toggle('show', dt >= 1.0);
+                    $('s8-p2').classList.toggle('show', dt >= 2.4);
+                    $('s8-quote').classList.toggle('show', dt >= 4.2);
+                    return;
+                }
+
+                // SCENE 09 (90s - 98s): Closing Wordmark & Slogan
+                const dt = t - 90;
+                $('s9-overlay').classList.add('active');
+                $('s9-slogan').classList.toggle('show', dt >= 1.1);
+                $('s9-replay').classList.toggle('show', dt >= 2.8);
+            }
+
+            /* =========================================================
+               PLAYBACK CONTROLS & 60FPS ANIMATION LOOP
+               ========================================================= */
+            let frame=0, appInitialized=false;
+            const frozen=new Set();
+            function updatePlayButton() {
+                setText('btn-play',isPlaying?'❚❚':'▶');
+                const label=isPlaying?'Pause':currentTime>=TOTAL_DURATION?'Replay':'Play';
+                $('btn-play').setAttribute('aria-label',label);
+                $('btn-play').title=label+' (Space)';
+                setText('play-status',isPlaying?'PLAYING':currentTime>=TOTAL_DURATION?'END':'PAUSED');
+                document.body.classList.toggle('paused',!isPlaying);
+                if(isPlaying) {
+                    frozen.forEach(a=>{if(a.playState==='paused') a.play();});
+                    frozen.clear();
+                } else {
+                    for(const a of document.getAnimations()) if(a instanceof CSSTransition && a.playState==='running') {
+                        a.pause(); frozen.add(a);
+                    }
+                }
+            }
+            function draw(instant=false) {
+                if(instant) document.body.classList.add('instant');
+                renderState(currentTime);
+                renderCanvas(currentTime);
+                if(instant) {
+                    void document.body.offsetWidth;
+                    document.body.classList.remove('instant');
+                }
+            }
+            function schedule() {
+                if(!frame && isPlaying && !document.hidden) frame=requestAnimationFrame(tick);
+            }
+            function togglePlay() {
+                if(currentTime>=TOTAL_DURATION) return restartPlayback();
+                isPlaying=!isPlaying;
+                lastFrameTime=null;
+                updatePlayButton();
+                schedule();
+            }
+            function restartPlayback() {
+                isPlaying=true;
+                seekTo(0);
+            }
+            function cycleSpeed() {
+                speedIndex=(speedIndex+1)%SPEEDS.length;
+                setText('btn-speed',SPEEDS[speedIndex].toFixed(1)+'x');
+                $('btn-speed').setAttribute('aria-label','Playback speed '+SPEEDS[speedIndex]+'×. Click to change');
+            }
+            function seekTo(sec) {
+                if(!Number.isFinite(sec)) return;
+                currentTime=Math.max(0,Math.min(TOTAL_DURATION,sec));
+                if(currentTime===TOTAL_DURATION) isPlaying=false;
+                lastFrameTime=null;
+                frozen.clear();
+                draw(true);
+                updatePlayButton();
+                schedule();
+            }
+            function jumpScene(delta) {
+                const i=getSceneAt(currentTime).id-1;
+                seekTo(SCENES[Math.max(0,Math.min(SCENES.length-1,i+delta))].start);
+            }
+            Object.assign(window,{togglePlay,restartPlayback,cycleSpeed,seekTo});
+            window.addEventListener('keydown',e=>{
+                if(e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+                if(e.code==='Space') {e.preventDefault();togglePlay();}
+                else if(e.key.toLowerCase()==='r') restartPlayback();
+                else if(e.code==='ArrowRight' || e.code==='ArrowLeft') {
+                    e.preventDefault();jumpScene(e.code==='ArrowRight'?1:-1);
+                }
+            });
+            function tick(now) {
+                frame=0;
+                if(!isPlaying || document.hidden) return;
+                if(lastFrameTime!==null) currentTime=Math.min(TOTAL_DURATION,currentTime+Math.max(0,now-lastFrameTime)*.001*SPEEDS[speedIndex]);
+                lastFrameTime=now;
+                draw();
+                if(currentTime>=TOTAL_DURATION) {isPlaying=false;updatePlayButton();}
+                schedule();
+            }
+            function initApp() {
+                if(appInitialized) return;
+                appInitialized=true;
+                $('btn-speed').title='Change playback speed';
+                $('btn-restart').setAttribute('aria-label','Restart demo');
+                $('btn-speed').addEventListener('click',cycleSpeed);
+                $('btn-play').addEventListener('click',togglePlay);
+                $('btn-restart').addEventListener('click',restartPlayback);
+                $('s9-replay').addEventListener('click',restartPlayback);
+                initCanvasAssets();
+                resizeCanvas();
+                buildScrubber();
+                seekTo(0);
+                window.addEventListener('resize',()=>{resizeCanvas();draw(true);});
+                new ResizeObserver(()=>renderCanvas(currentTime)).observe($('stage'));
+                reduced.addEventListener('change',()=>draw(true));
+                document.addEventListener('visibilitychange',()=>{lastFrameTime=null;schedule();});
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+            window.addEventListener('load', initApp);
+        })();
+    </script>
+</body>
+</html>
