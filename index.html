@@ -328,7 +328,7 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, var(--ink) 0%, var(--slate) 72%, var(--red) 100%);
-            
+
         }
 
         .s1-grid {
@@ -1912,6 +1912,54 @@ body.dramatic .coord-tag {visibility:hidden}
 body.beat-gap #subtitle-wrap {visibility:hidden}
 body.dramatic .scene-pill {visibility:hidden}
 @media(max-width:660px){#s3-statement {padding:10px}#s3-statement .s3-big-word{font-size:min(10.2cqw,14cqh)}}
+
+/* A warm paper gradient over three interleaved dot grids. The sparse
+   rows appear first. The other positions fill in toward the bottom edge.
+   All layers are backgrounds, so text, diagram pins and controls stay crisp. */
+:root {
+    --paper-dot: radial-gradient(circle at 1px 1px,
+        rgb(86 77 61 / 19%) 0 .46px, rgb(86 77 61 / 9%) .67px, transparent .91px);
+    --paper-fine: radial-gradient(circle at 1px 1px,
+        rgb(86 77 61 / 15%) 0 .42px, rgb(86 77 61 / 7%) .65px, transparent .88px);
+}
+.s2-card:not(.s2-card-right),.s2-stat-block,.part-note,.drawing,.s5-node,
+.s6-side,.s6-ms,.s7-card,.s8-pillar,#factory-hero,dialog#start-audio,.nav-paper {
+    --paper-top:#fff;
+    --paper-mid:#fdfcfa;
+    --paper-foot:#f5f4ef;
+    --paper-start:51%;
+    --paper-layers:
+        linear-gradient(180deg,var(--paper-top),var(--paper-mid) var(--paper-start),transparent 100%),
+        var(--paper-dot),
+        linear-gradient(180deg,var(--paper-foot) 64%,transparent 100%),
+        var(--paper-dot),
+        linear-gradient(180deg,var(--paper-foot) 78%,transparent 100%),
+        var(--paper-fine),var(--paper-fine);
+    background-color:var(--paper-foot);
+    background-image:var(--paper-layers);
+    background-size:100% 100%,8px 8px,100% 100%,8px 8px,100% 100%,8px 8px,8px 8px;
+    background-position:0 0,0 100%,0 0,4px calc(100% + 4px),0 0,4px 100%,0 calc(100% + 4px);
+    background-repeat:no-repeat,repeat,no-repeat,repeat,no-repeat,repeat,repeat;
+}
+#factory-hero,.nav-paper {
+    --paper-mid:#fffefa;
+    --paper-foot:#faf9f5;
+    --paper-start:44%;
+}
+.s7-card,.s2-card.s2-card-center {
+    --paper-top:#fdfcf9;
+    --paper-mid:#f8f7f3;
+    --paper-foot:#efeee8;
+    --paper-start:38%;
+}
+.part-note,.s6-ms,.s2-stat-block { --paper-start:61%; --paper-foot:#f8f7f3 }
+.part-note[aria-pressed="true"],.s5-node.pulse,.s6-ms.active {
+    background-image:none;
+}
+@media (forced-colors:active) {
+    .s2-card,.s2-stat-block,.part-note,.drawing,.s5-node,.s6-side,.s6-ms,
+    .s7-card,.s8-pillar,#factory-hero,#start-audio,.nav-paper { background-image:none }
+}
 
         #btn-sound { padding-inline:8px; min-width:34px }
         #btn-sound svg { display:block; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
