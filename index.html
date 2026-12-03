@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RUAN — 98s Pitch Demo (EN)</title>
+    <title>RUAN | Work directly with factories in China</title>
     <style>
         /* =========================================================
            SWISS ARCHITECTURAL GRID & INDUSTRIAL DESIGN TOKENS
@@ -568,68 +568,6 @@
             border: 1px solid rgba(17, 17, 17, 0.09);
             position: relative;
             z-index: 2;
-        }
-
-        .s2-stat-row {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .s2-stat-num {
-            font-family: var(--font-mono);
-            font-size: clamp(30px, 3.3vw, 40px);
-            font-weight: 900;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            font-variant-numeric: tabular-nums;
-            line-height: 1;
-        }
-
-        .s2-stat-label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--slate);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .s2-stat-desc {
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--ink);
-            margin-top: 6px;
-        }
-
-        .s2-bar-wrap {
-            margin-top: 10px;
-        }
-
-        .s2-bar-track {
-            width: 100%;
-            height: 8px;
-            border-radius: 999px;
-            background: #E2E8F0;
-            overflow: hidden;
-            display: flex;
-        }
-
-        .s2-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: #B45309;
-            border-radius: 999px;
-            
-        }
-
-        .s2-bar-legend {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 6px;
-            font-family: var(--font-mono);
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--slate);
         }
 
         .s2-video-probe {
@@ -1649,6 +1587,60 @@
             .s8-pillar { padding: 5px 10px; }
         }
 
+        /* Keep short narration cues at a consistent height between lines. */
+        .proof-detail { color:#465263; font-size:12px; line-height:1.4; max-width:24ch }
+        @media(max-width:780px), (max-height:650px) { .proof-detail { display:none } }
+        @container (max-width:660px) and (min-height:340px) {
+            .specs h3 { flex-direction:column; align-items:flex-start; justify-content:flex-end; align-content:flex-start; gap:2px }
+            #layer-s4 .net-heading { top:6% }
+            #layer-s4 .net-heading h2 { font-size:clamp(17px,5.4cqw,25px) }
+            .net-heading .mono-kicker { letter-spacing:.09em }
+        }
+        .subtitle-text { text-wrap:balance; font-size:clamp(14px,1.35vw,17px); line-height:1.35 }
+        .buyer-message { color:var(--slate); font-size:12px; font-weight:650 }
+        .factory-question { font-size:clamp(17px,1.8vw,23px); line-height:1.25; letter-spacing:-.025em; font-weight:750; margin-top:6px }
+        .s2-video-probe { font:650 13px/1.35 var(--font-sans) }
+        .s2-insight { font-size:13px; font-weight:500 }
+        .s2-card-center .badge { white-space:normal; text-align:center }
+        .s3-manifesto-bar { letter-spacing:.01em; font:650 clamp(14px,1.55vw,21px)/1.25 var(--font-sans) }
+        .s3-big-word { text-wrap:balance }
+        .s9-slogan { max-width:780px; text-wrap:balance }
+        .s9-slogan > div:last-child { max-width:590px; margin-inline:auto; color:#a74008 !important }
+        .s6-side > div:last-of-type { text-wrap:balance }
+        .s6-side > span:empty { display:none }
+        .s6-ms { display:flex; flex-direction:column; justify-content:flex-start }
+        .s6-vault > div:first-child { gap:6px; flex-wrap:wrap }
+        .s5-node,.s7-card,.s8-quote,.s1-callout { text-wrap:balance }
+        .s5-node,.s1-step { min-width:0 }
+        .s8-quote { text-align:center }
+        .s2-pill { text-align:center }
+        @media(min-width:781px) { .subtitle-box { min-height:64px } }
+        @media(max-width:780px) {
+            .subtitle-box { min-height:70px }
+            .subtitle-text { font-size:13px }
+            .s3-eyebrow { letter-spacing:.09em; font-size:10px; white-space:nowrap }
+            .s3-big-word { font-size:clamp(25px,7.6vw,40px) }
+            .s1-step-name { font-size:14px }
+            .s2-insight,.s2-video-probe { font-size:12px }
+            .specs h3 { flex-wrap:wrap; gap:3px }
+        }
+        @media(max-height:540px), (max-width:540px) and (max-height:740px) {
+            .subtitle-text { font-size:11.5px }
+            .subtitle-box { min-height:48px }
+            .factory-question { font-size:14px; margin:0 }
+            .buyer-message { display:none }
+            .s3-manifesto-bar { font-size:12px }
+            .s2-video-probe { font-size:11px }
+            .s1-step-name { font-size:13px }
+        }
+        @media(max-height:540px) and (min-width:541px) {
+            .subtitle-box { min-height:40px }
+            .s5-node { padding:4px; gap:1px }
+            .s5-track-area { margin:5px 0 }
+            .s5-wrap > div:last-child { display:none !important }
+            .s2-pill { font-size:10px }
+            .s3-big-word { font-size:min(13cqh,38px) }
+        }
     </style>
 </head>
 <body>
@@ -1661,13 +1653,13 @@
         <header class="top-bar">
             <div class="brand-group">
                 <div class="brand-mark">R.</div>
-                <div class="brand-label">RUAN <span>// 98s PITCH DEMO</span></div>
+                <div class="brand-label">RUAN <span>// 98s DEMO</span></div>
             </div>
 
             <div class="scene-pill">
                 <span id="scene-dot" class="scene-dot"></span>
                 <span id="scene-counter" class="scene-counter">01/09</span>
-                <span id="scene-name" class="scene-name">Buyer Reality</span>
+                <span id="scene-name" class="scene-name">Finding a factory</span>
             </div>
 
             <div class="top-controls">
@@ -1685,8 +1677,8 @@
         <main class="stage-wrapper">
             <div id="stage" class="stage">
                 <canvas id="network" aria-hidden="true"></canvas>
-                <div class="coord-tag coord-left">LA_HARDWARE // 34.05°N</div>
-                <div class="coord-tag coord-right">PRD_FACTORY // 22.54°N</div>
+                <div class="coord-tag coord-left">LOS ANGELES  /  USA</div>
+                <div class="coord-tag coord-right">PEARL RIVER DELTA  /  CHINA</div>
 
                 <!-- =====================================================
                      SCENE 01 (0s - 12s): ULTRA-CLEAN 5-STEP VISUAL JOURNEY
@@ -1699,37 +1691,37 @@
                                 <div class="s1-icon">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
                                 </div>
-                                <div class="s1-step-name">Idea</div>
+                                <div class="s1-step-name">Product idea</div>
                             </div>
                             <div id="s1-st2" class="s1-step">
                                 <div class="s1-icon">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                                 </div>
-                                <div class="s1-step-name">CAD</div>
+                                <div class="s1-step-name">Drawings</div>
                             </div>
                             <div id="s1-st3" class="s1-step">
                                 <div class="s1-icon">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                                 </div>
-                                <div class="s1-step-name">Order</div>
+                                <div class="s1-step-name">30 prototypes</div>
                             </div>
                             <div id="s1-st4" class="s1-step">
                                 <div class="s1-icon">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                                 </div>
-                                <div class="s1-step-name">Factory?</div>
+                                <div class="s1-step-name">Find a factory</div>
                             </div>
                             <div id="s1-st5" class="s1-step">
                                 <div class="s1-icon">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                                 </div>
-                                <div class="s1-step-name">Agent</div>
+                                <div class="s1-step-name">Hire an agent</div>
                             </div>
                         </div>
                     </div>
 
                     <div id="s1-callout" class="s1-callout">
-                        Alibaba? <span>Still middlemen.</span> Direct? <span>Zero quality proof.</span>
+                        You’ve paid. <span>Who’s actually making your parts?</span>
                     </div>
                 </section>
 
@@ -1743,18 +1735,18 @@
                         <!-- Left: Buyer -->
                         <div class="s2-card">
                             <div style="display:flex;justify-content:space-between;align-items:center;">
-                                <span class="mono-kicker">BUYER · LA</span>
-                                <span class="badge badge-slate">Trying Hard</span>
+                                <span class="mono-kicker">LOS ANGELES</span>
+                                <span class="badge badge-slate">Waiting</span>
                             </div>
                             <div style="margin:auto 0;text-align:center;">
                                 <div style="width:52px;height:52px;border-radius:14px;background:var(--bg-canvas);border:1px solid rgba(17,17,17,0.1);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 </div>
-                                <div style="font-size:17px;font-weight:900;">Overseas Buyer</div>
-                                <div style="font-size:12px;color:var(--slate);margin-top:4px;">Thinks they're going direct</div>
+                                <div style="font-size:17px;font-weight:900;">Hardware team</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:4px;">Ordered 30 prototypes</div>
                             </div>
                             <div style="font-family:var(--font-mono);font-size:10px;color:var(--slate);border-top:1px solid rgba(17,17,17,0.08);padding-top:10px;">
-                                View blocked by middle layer
+                                All updates come through the supplier
                             </div>
                         </div>
 
@@ -1762,35 +1754,22 @@
                         <div class="s2-card s2-card-center">
                             <div class="s2-scanline"></div>
                             <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
-                                <span class="mono-kicker">ALIBABA / B2B AUDIT</span>
-                                <span id="s2-status-tag" class="badge badge-slate">Checking...</span>
+                                <span class="mono-kicker">SUPPLIER ON ALIBABA</span>
+                                <span id="s2-status-tag" class="badge badge-slate">Checking…</span>
                             </div>
 
                             <div class="s2-stat-block">
-                                <div class="s2-stat-row">
-                                    <span class="s2-stat-label">Industry Data</span>
-                                    <span id="s2-stat-num" class="s2-stat-num">0%</span>
-                                </div>
-                                <div class="s2-stat-desc">Active storefronts are traders or middlemen</div>
-
-                                <div class="s2-bar-wrap">
-                                    <div class="s2-bar-track">
-                                        <div id="s2-bar-fill" class="s2-bar-fill"></div>
-                                    </div>
-                                    <div class="s2-bar-legend">
-                                        <span style="color:#B45309;">● 60%+ Traders / Agents</span>
-                                        <span>○ &lt;40% Direct Factories</span>
-                                    </div>
-                                </div>
+                                <div class="buyer-message">Your message</div>
+                                <div class="factory-question">“Could you send a video of our parts being made?”</div>
                             </div>
 
                             <div>
                                 <div id="s2-video-probe" class="s2-video-probe">
-                                    <span><span class="s2-probe-dot"></span><span id="s2-probe-text">Requesting live shop-floor video...</span></span>
-                                    <span id="s2-probe-code">REQ_CAM</span>
+                                    <span><span class="s2-probe-dot"></span><span id="s2-probe-text">Waiting for a reply…</span></span>
+
                                 </div>
                                 <div id="s2-insight" class="s2-insight">
-                                    Sometimes they can't even share a shop-floor video—you may be taking a detour.
+                                    You may be dealing with a middleman. It’s hard to check quality when you can’t talk to the people doing the work.
                                 </div>
                             </div>
                         </div>
@@ -1800,18 +1779,18 @@
                             <div class="s2-shadow-q">?</div>
                             <div class="s2-right-inner" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
                                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                                    <span class="mono-kicker">BEHIND THE CURTAIN</span>
-                                    <span class="badge badge-slate">Unseen</span>
+                                    <span class="mono-kicker">PRODUCTION</span>
+                                    <span class="badge badge-slate">Unknown</span>
                                 </div>
                                 <div style="margin:auto 0;text-align:center;">
                                     <div style="width:52px;height:52px;border-radius:14px;background:#DDE2E7;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18V9l-5 3V9l-5 3V4H3v16z"/></svg>
                                     </div>
-                                    <div style="font-size:16px;font-weight:900;color:#475569;">Hidden Sub-Factory</div>
-                                    <div style="font-size:12px;margin-top:4px;">Quietly sub-contracted · Unknown QA</div>
+                                    <div style="font-size:16px;font-weight:900;color:#475569;">The factory</div>
+                                    <div style="font-size:12px;margin-top:4px;">Chosen by the supplier</div>
                                 </div>
                                 <div style="font-family:var(--font-mono);font-size:10px;border-top:1px dashed rgba(100,116,139,0.35);padding-top:10px;">
-                                    No live feed · No direct link
+                                    No direct contact with the buyer
                                 </div>
                             </div>
                         </div>
@@ -1819,25 +1798,25 @@
 
                     <!-- Evenly spaced 4-pill warning row -->
                     <div class="s2-pills-row">
-                        <div id="s2-p1" class="s2-pill"><span>01</span><span>Hidden Cuts</span></div>
-                        <div id="s2-p2" class="s2-pill"><span>02</span><span>Lower Service QA</span></div>
-                        <div id="s2-p3" class="s2-pill"><span>03</span><span>Opaque Process</span></div>
-                        <div id="s2-p4" class="s2-pill"><span>04</span><span>Unclear Pricing</span></div>
+                        <div id="s2-p1" class="s2-pill"><span>01</span><span>Hidden markups</span></div>
+                        <div id="s2-p2" class="s2-pill"><span>02</span><span>Slower answers</span></div>
+                        <div id="s2-p3" class="s2-pill"><span>03</span><span>Unclear progress</span></div>
+                        <div id="s2-p4" class="s2-pill"><span>04</span><span>Unexplained fees</span></div>
                     </div>
                 </section>
 
                 <section id="layer-s3" class="scene-layer">
                     <div id="s3-statement">
-                        <div id="s3-eyebrow" class="s3-eyebrow">RUAN</div>
+                        <div id="s3-eyebrow" class="s3-eyebrow">PROTOTYPING WITH RUAN</div>
                         <div class="s3-word-stack">
-                            <div id="s3-w1" class="s3-big-word">Break down</div>
-                            <div id="s3-w2" class="s3-big-word">the middleman</div>
-                            <div id="s3-w3" class="s3-big-word accent">barrier.</div>
+                            <div id="s3-w1" class="s3-big-word">Faster turnaround.</div>
+                            <div id="s3-w2" class="s3-big-word">Lower costs.</div>
+                            <div id="s3-w3" class="s3-big-word accent">Less hassle.</div>
                         </div>
-                        <div id="s3-manifesto-bar" class="s3-manifesto-bar">Connect buyers directly to factories</div>
+                        <div id="s3-manifesto-bar" class="s3-manifesto-bar">See every step, from quote to shipment.</div>
                     </div>
                     <div id="s3-arena" class="s3-arena">
-                        <div class="net-heading"><div class="mono-kicker">RUAN NETWORK</div><h2>Direct access to the factory</h2></div>
+                        <div class="net-heading"><div class="mono-kicker">RUAN NETWORK</div><h2>Talk directly to the people making your parts</h2></div>
                         <div class="peer buyer">
                             <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6"/><path d="M5 28v-3a8 8 0 0 1 8-8h6a8 8 0 0 1 8 8v3"/></svg>
                             <h3>Buyer</h3><span>Los Angeles</span>
@@ -1855,27 +1834,27 @@
                             <div class="s3-hazard-strip"></div>
                         </div>
                         <div class="visibility-list">
-                            <span id="s3-xr1">Shared specs</span><span id="s3-xr2">Direct quotes</span>
-                            <span id="s3-xr3">Live progress</span><span id="s3-xr4">Quality records</span>
+                            <span id="s3-xr1">Factory name</span><span id="s3-xr2">Factory quote</span>
+                            <span id="s3-xr3">Production updates</span><span id="s3-xr4">Inspection results</span>
                         </div>
                     </div>
                 </section>
 
                 <section id="layer-s4" class="scene-layer">
-                    <div class="net-heading"><div class="mono-kicker">BILINGUAL ALIGNMENT</div><h2>One set of specs in both languages</h2></div>
+                    <div class="net-heading"><div class="mono-kicker">ENGINEERING TRANSLATION</div><h2>One set of specs in two languages</h2></div>
                     <div class="alignment">
                         <div class="specs english">
-                            <h3>Buyer specs <small>EN</small></h3>
-                            <div id="s4-r1">Tolerance of ±0.05 mm</div>
-                            <div id="s4-r2">Matte finish on ABS</div>
-                            <div id="s4-r3">Check the fit of all 30 sets</div>
+                            <h3>Buyer <small>English</small></h3>
+                            <div id="s4-r1">Hold a tolerance of ±0.05 mm</div>
+                            <div id="s4-r2">Give the ABS a matte finish</div>
+                            <div id="s4-r3">Check the fit of all 30 units</div>
                         </div>
                         <div id="sync-hub" aria-label="RUAN">R.</div>
                         <div class="specs mandarin" lang="zh-CN">
-                            <h3 lang="en">Factory specs <small>中文</small></h3>
-                            <div id="s4-g1">公差控制在 ±0.05 mm</div>
+                            <h3 lang="en">Factory <small>中文</small></h3>
+                            <div id="s4-g1">公差 ±0.05&nbsp;mm</div>
                             <div id="s4-g2">ABS 表面做哑光处理</div>
-                            <div id="s4-g3">30 套逐套实配验证</div>
+                            <div id="s4-g3">30 件逐一试装</div>
                         </div>
                     </div>
                     <div id="s4-sync-badge" role="status">0 / 3 specs matched</div>
@@ -1887,42 +1866,42 @@
                      ===================================================== -->
                 <section id="layer-s5" class="scene-layer">
                     <div class="s5-wrap">
-                        <div class="mono-kicker" style="color:var(--amber);">05 · PRODUCTION CHECKPOINTS</div>
-                        <div style="font-size:clamp(18px,2vw,24px);font-weight:900;margin-top:4px;letter-spacing:-0.02em;">Five quality checks from design to delivery</div>
+                        <div class="mono-kicker" style="color:var(--amber);">THE PROTOTYPE ORDER</div>
+                        <div style="font-size:clamp(18px,2vw,24px);font-weight:900;margin-top:4px;letter-spacing:-0.02em;">Make one. Check the fit. Then make the other 29.</div>
 
                         <div class="s5-track-area">
                             <div class="s5-track-bg"><div id="s5-fill" class="s5-track-fill"></div></div>
                             <div class="s5-grid">
                                 <div id="s5-n1" class="s5-node">
                                     <div class="s5-num">01</div>
-                                    <div style="font-size:13.5px;font-weight:900;">Design Freeze</div>
-                                    <div style="font-size:11px;color:var(--slate);">Specs &amp; revision locked</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Final drawings</div>
+                                    <div style="font-size:11px;color:var(--slate);">Both teams agree on the specs</div>
                                 </div>
                                 <div id="s5-n2" class="s5-node">
                                     <div class="s5-num">02</div>
-                                    <div style="font-size:13.5px;font-weight:900;">First Article (FAI)</div>
-                                    <div style="font-size:11px;color:var(--amber);font-weight:700;">Fit video + dimensions</div>
+                                    <div style="font-size:13.5px;font-weight:900;">First unit built</div>
+                                    <div style="font-size:11px;color:var(--amber);font-weight:700;">The factory shares a video and measurements</div>
                                 </div>
                                 <div id="s5-n3" class="s5-node">
                                     <div class="s5-num">03</div>
-                                    <div style="font-size:13.5px;font-weight:900;">Buyer Sign-Off</div>
-                                    <div style="font-size:11px;color:var(--slate);">Approve before batch</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Buyer approval</div>
+                                    <div style="font-size:11px;color:var(--slate);">You sign off on the first unit</div>
                                 </div>
                                 <div id="s5-n4" class="s5-node">
                                     <div class="s5-num">04</div>
-                                    <div style="font-size:13.5px;font-weight:900;">Batch Production</div>
-                                    <div style="font-size:11px;color:var(--slate);">Remaining 29 units</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Production</div>
+                                    <div style="font-size:11px;color:var(--slate);">The factory makes the other 29</div>
                                 </div>
                                 <div id="s5-n5" class="s5-node">
                                     <div class="s5-num">05</div>
-                                    <div style="font-size:13.5px;font-weight:900;">Final QA &amp; Ship</div>
-                                    <div style="font-size:11px;color:var(--slate);">Full evidence trail</div>
+                                    <div style="font-size:13.5px;font-weight:900;">Inspection and shipping</div>
+                                    <div style="font-size:11px;color:var(--slate);">The factory records the results</div>
                                 </div>
                             </div>
                         </div>
 
                         <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:var(--amber);color:#fff;font-size:12px;font-weight:800;">
-                            Build Unit #1 &amp; verify on video first · Produce the other 29 only after sign-off
+                            Every order includes a record of the measurements, approvals and final inspection.
                         </div>
                     </div>
                 </section>
@@ -1933,51 +1912,51 @@
                 <section id="layer-s6" class="scene-layer">
                     <div class="s6-grid">
                         <div class="s6-side">
-                            <span class="mono-kicker">BUYER PAYMENT</span>
+                            <span class="mono-kicker">BUYER</span>
                             <div style="margin:auto 0;">
-                                <div style="font-size:17px;font-weight:900;">Overseas Buyer</div>
-                                <div style="font-size:12px;color:var(--slate);margin-top:6px;">Pay in USD</div>
-                                <div class="badge badge-ink" style="display:inline-block;margin-top:10px;">Compliant US Invoice</div>
+                                <div style="font-size:17px;font-weight:900;">Hardware team</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:6px;">Pays in US dollars</div>
+                                <div class="badge badge-ink" style="display:inline-block;margin-top:10px;">Receives an invoice</div>
                             </div>
-                            <span class="mono-kicker">NO WIRE HASSLE</span>
+                            <span aria-hidden="true"></span>
                         </div>
 
                         <div class="s6-vault">
                             <div style="display:flex;justify-content:space-between;align-items:center;">
-                                <span class="mono-kicker" style="color:var(--amber);">RUAN ESCROW VAULT</span>
-                                <span class="badge badge-amber-solid">Transparent 5%–7% Fee</span>
+                                <span class="mono-kicker" style="color:var(--amber);">PAYMENTS FROM ESCROW</span>
+                                <span class="badge badge-amber-solid">RUAN service fee · 5%–7%</span>
                             </div>
 
                             <div class="s6-milestones">
                                 <div id="s6-m1" class="s6-ms">
                                     <div style="font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--amber);">30%</div>
-                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">Design Freeze</div>
+                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">Drawings approved</div>
                                 </div>
                                 <div id="s6-m2" class="s6-ms">
                                     <div style="font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--amber);">40%</div>
-                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">FAI Sign-Off</div>
+                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">First unit approved</div>
                                 </div>
                                 <div id="s6-m3" class="s6-ms">
                                     <div style="font-family:var(--font-mono);font-size:22px;font-weight:900;color:var(--amber);">30%</div>
-                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">Final Delivery</div>
+                                    <div style="font-size:12px;font-weight:800;margin-top:4px;">Final inspection passed</div>
                                 </div>
                             </div>
 
                             <div style="text-align:center;">
                                 <span class="badge badge-ink" style="padding:7px 16px;border-radius:999px;font-size:11px;">
-                                    Freeze payouts if quality fails · Funds tied directly to SOP
+                                    If the parts fail inspection, the final 30% can stay in escrow.
                                 </span>
                             </div>
                         </div>
 
                         <div class="s6-side">
-                            <span class="mono-kicker">FACTORY PAYOUT</span>
+                            <span class="mono-kicker">FACTORY</span>
                             <div style="margin:auto 0;">
-                                <div style="font-size:17px;font-weight:900;">Certified PRD Factory</div>
-                                <div style="font-size:12px;color:var(--slate);margin-top:6px;">Compliant RMB / USD</div>
-                                <div id="s6-ok" class="badge badge-green" style="display:inline-block;margin-top:10px;opacity:0;transition:opacity 300ms;">✓ Zero Default Risk</div>
+                                <div style="font-size:17px;font-weight:900;">Certified factory</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:6px;">Receives Chinese yuan or US dollars</div>
+                                <div id="s6-ok" class="badge badge-green" style="display:inline-block;margin-top:10px;opacity:0;transition:opacity 300ms;">✓ Paid in stages</div>
                             </div>
-                            <span class="mono-kicker">COMPLIANT SETTLEMENT</span>
+                            <span aria-hidden="true"></span>
                         </div>
                     </div>
                 </section>
@@ -1990,14 +1969,14 @@
                     <div id="hero-s7-body" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <div style="display:flex;align-items:center;gap:10px;">
-                                <span style="font-size:19px;font-weight:900;">Certified PRD Factory</span>
+                                <span style="font-size:19px;font-weight:900;">Certified factory</span>
                                 <span class="badge badge-amber-solid" style="font-size:11px;padding:4px 10px;">★ RUAN CERTIFIED</span>
                             </div>
-                            <span class="badge badge-amber">SELLER 1/2</span>
+                            <span class="badge badge-amber">FACTORY PROFILE</span>
                         </div>
 
                         <div style="text-align:center;font-size:clamp(15px,1.65vw,19.5px);font-weight:900;color:var(--ink);">
-                            Once certified, factories turn passive orders into lasting reputation
+                            Once certified, factories can show buyers what they’ve delivered.
                         </div>
 
                         <div class="s7-cards">
@@ -2005,25 +1984,25 @@
                                 <div class="s7-icon">
                                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
                                 </div>
-                                <div style="font-size:13.5px;font-weight:800;">No Middleman Cuts</div>
+                                <div style="font-size:13.5px;font-weight:800;">No agent commission</div><div class="proof-detail">The factory quotes its own price directly to the buyer.</div>
                             </div>
                             <div id="s7-c2" class="s7-card">
                                 <div class="s7-icon">
                                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
                                 </div>
-                                <div style="font-size:13.5px;font-weight:800;">Verified Track Record</div>
+                                <div style="font-size:13.5px;font-weight:800;">Verified order history</div><div class="proof-detail">Buyers can see whether the factory submitted its first sample report on time.</div>
                             </div>
                             <div id="s7-c3" class="s7-card">
                                 <div class="s7-icon">
                                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                                 </div>
-                                <div style="font-size:13.5px;font-weight:800;">Public Buyer Reviews</div>
+                                <div style="font-size:13.5px;font-weight:800;">Buyer reviews</div><div class="proof-detail">Customer feedback stays on the factory’s profile.</div>
                             </div>
                             <div id="s7-c4" class="s7-card">
                                 <div class="s7-icon">
                                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                                 </div>
-                                <div style="font-size:13.5px;font-weight:800;">Ruan Certified Badge</div>
+                                <div style="font-size:13.5px;font-weight:800;">RUAN certification</div><div class="proof-detail">Overseas buyers can recognize certified factories by the badge.</div>
                             </div>
                         </div>
                     </div>
@@ -2035,8 +2014,8 @@
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 20h18V9l-5 3V9l-5 3V4H3v16z"/></svg>
                             </div>
                             <div>
-                                <div style="font-size:15px;font-weight:900;">Certified PRD Factory</div>
-                                <div style="font-size:11px;color:var(--slate);">Connected to Ruan's global hardware order network</div>
+                                <div style="font-size:15px;font-weight:900;">Certified factory</div>
+                                <div style="font-size:11px;color:var(--slate);">Buyers abroad can see its past work</div>
                             </div>
                         </div>
                         <span class="badge badge-amber-solid">★ RUAN CERTIFIED</span>
@@ -2048,7 +2027,7 @@
                      ===================================================== -->
                 <section id="s8-stage">
                     <div style="font-size:clamp(15px,1.75vw,20px);font-weight:900;text-align:center;letter-spacing:-0.015em;">
-                        When it's affordable and seamless, both sides naturally transact on the platform
+                        What keeps buyers and factories on RUAN?
                     </div>
 
                     <div class="s8-pillars">
@@ -2057,8 +2036,8 @@
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                             </div>
                             <div>
-                                <div style="font-size:15.5px;font-weight:900;">Better Communication Hub</div>
-                                <div style="font-size:12px;color:var(--slate);margin-top:4px;line-height:1.45;">Direct, low-cost access that naturally draws high-intent global orders</div>
+                                <div style="font-size:15.5px;font-weight:900;">Talk to each other directly</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:4px;line-height:1.45;">Buyers and factory engineers can ask questions and agree on changes in their own languages.</div>
                             </div>
                         </div>
                         <div id="s8-p2" class="s8-pillar">
@@ -2066,14 +2045,14 @@
                                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                             </div>
                             <div>
-                                <div style="font-size:15.5px;font-weight:900;">Standardized SOP Oversight</div>
-                                <div style="font-size:12px;color:var(--slate);margin-top:4px;line-height:1.45;">Clear rules replace disputes—win direct overseas orders on merit</div>
+                                <div style="font-size:15.5px;font-weight:900;">Follow the same checks on every order</div>
+                                <div style="font-size:12px;color:var(--slate);margin-top:4px;line-height:1.45;">Both sides can see what passed inspection, what the buyer approved and when payment is due.</div>
                             </div>
                         </div>
                     </div>
 
                     <div id="s8-quote" class="s8-quote">
-                        The reward of certification—built on trust, and a new way to build an export channel.
+                        Each completed order gives the next overseas buyer a reason to trust the factory.
                     </div>
                 </section>
 
@@ -2085,10 +2064,10 @@
                     <div class="s9-bar"></div>
                     <div id="s9-slogan" class="s9-slogan">
                         <div style="font-size:clamp(19px,2.25vw,28px);font-weight:900;color:var(--ink);letter-spacing:-0.02em;">
-                            Bridging Language &amp; Networking Barriers for Both Sides
+                            Work directly with factories in China.
                         </div>
                         <div style="font-size:clamp(13.5px,1.4vw,17.5px);font-weight:700;color:var(--amber);margin-top:12px;line-height:1.45;">
-                            No more costly in-house export teams or external sourcing agents—rebuilding global manufacturing with infrastructure.
+                            Hardware teams can source parts without an agent. Factories can sell overseas without building an export team.
                         </div>
                     </div>
                     <button id="s9-replay" class="s9-replay" type="button">↺ Replay Demo (R)</button>
@@ -2111,7 +2090,7 @@
                     <div>
                         <kbd>SPACE</kbd> Play / Pause &nbsp;
                         <kbd>R</kbd> Replay &nbsp;
-                        <kbd>←</kbd> <kbd>→</kbd> Jump Scene &nbsp;·&nbsp; Click a chapter to jump
+                        <kbd>←</kbd> <kbd>→</kbd> Change chapter &nbsp;·&nbsp; Click a chapter to skip ahead
                     </div>
                     <div><span id="play-status"></span></div>
                 </div>
@@ -2129,15 +2108,15 @@
             const TOTAL_DURATION = 98;
 
             const SCENES = [
-                { id: 1, start: 0,  end: 12, short: '01 Reality',    name: 'Buyer Reality',   dot: '#111111', sub: 'From idea, CAD, and pilot order to struggling to find a factory and falling back on sourcing agents—even on Alibaba, you are often still dealing with middlemen with no visibility into quality.' },
-                { id: 2, start: 12, end: 26, short: '02 Alibaba',    name: 'Alibaba Audit',   dot: '#B45309', sub: 'Industry data shows 60%+ of active B2B storefronts are traders or middlemen. Sometimes they cannot even share a live shop-floor video—you may be taking an expensive detour.' },
-                { id: 3, start: 26, end: 39, short: '03 Break Wall', name: 'Break the Wall',  dot: '#EA580C', sub: 'With RUAN, buyers work directly with the factory. Both sides can see the specs, the quote, production progress and quality records.' },
-                { id: 4, start: 39, end: 51, short: '04 Alignment',  name: 'Bilingual Flow',  dot: '#16A34A', sub: 'The buyer writes the specs in English. The factory sees the same tolerances, finish and fit checks in Mandarin.' },
-                { id: 5, start: 51, end: 62, short: '05 Quality',   name: 'Quality Checks',    dot: '#EA580C', sub: 'Every order runs on a strict SOP: Design Freeze → First Article video & measurements → Buyer Sign-Off → Batch Production → Final QA with full evidence.' },
-                { id: 6, start: 62, end: 72, short: '06 Escrow',     name: 'Milestone Escrow',dot: '#EA580C', sub: 'Buyers pay in USD with compliant invoices; funds release at 30% / 40% / 30% SOP milestones. Freeze payouts if quality fails, while factories receive compliant RMB.' },
-                { id: 7, start: 72, end: 81, short: '07 Certified',  name: 'Seller Benefits', dot: '#EA580C', sub: 'Once certified, top factories ditch middleman cuts and build verified track records, public buyer reviews, and a Ruan Certified badge—turning fulfillment into lasting reputation.' },
-                { id: 8, start: 81, end: 90, short: '08 Export Hub', name: 'Export Channel',  dot: '#EA580C', sub: 'When it is affordable and seamless, both sides naturally choose the platform—better communication and SOP oversight build trust and a new export channel.' },
-                { id: 9, start: 90, end: 98, short: '09 Manifesto',  name: 'RUAN Vision',     dot: '#111111', sub: 'RUAN — Bridging language and networking barriers for both sides, replacing costly export departments and sourcing agents with infrastructure.' }
+                {"id": 1, "start": 0, "end": 12, "short": "01 Sourcing", "name": "Finding a factory", "dot": "#111111", "cues": [[0, "Your drawings are ready. You need 30 prototypes made in China."], [4.5, "You can’t find a factory you trust, so you hire a sourcing agent."], [9, "Weeks go by. Still no parts."]]},
+                {"id": 2, "start": 12, "end": 26, "short": "02 The supplier", "name": "Who makes the parts?", "dot": "#B45309", "cues": [[12, "Even on Alibaba, you might be talking to a trading company."], [16.6, "They can add a markup and pass your order to a factory they know."], [22, "How do you know if the parts will meet your specs?"]]},
+                {"id": 3, "start": 26, "end": 39, "short": "03 Direct access", "name": "Working directly with the factory", "dot": "#EA580C", "cues": [[26, "That’s the problem we set out to solve."], [30.4, "RUAN connects your team directly with the factory making your parts."], [35, "You see the factory’s quote and can follow every step."]]},
+                {"id": 4, "start": 39, "end": 51, "short": "04 Translation", "name": "Working across languages", "dot": "#16A34A", "cues": [[39, "Write the specs in your own language. RUAN translates them into Chinese for the factory."], [45, "The factory engineer can ask you about a tolerance. RUAN translates both ways."]]},
+                {"id": 5, "start": 51, "end": 62, "short": "05 First unit", "name": "Checking the first unit", "dot": "#EA580C", "cues": [[51, "The factory makes one unit. You get the measurements and a video showing how the parts fit."], [57.5, "The factory waits for your approval before making the other 29."]]},
+                {"id": 6, "start": 62, "end": 72, "short": "06 Payments", "name": "How the factory gets paid", "dot": "#EA580C", "cues": [[62, "You pay in dollars. The factory gets paid from escrow in three stages."], [67.6, "If inspection turns up a problem, the final payment can wait."]]},
+                {"id": 7, "start": 72, "end": 81, "short": "07 Certification", "name": "What factories gain", "dot": "#EA580C", "cues": [[72, "When an agent gets the credit, good factories stay invisible."], [76, "On RUAN, the factory’s own profile shows its past orders and buyer reviews."]]},
+                {"id": 8, "start": 81, "end": 90, "short": "08 Overseas sales", "name": "Winning overseas orders", "dot": "#EA580C", "cues": [[81, "Once you know each other, why keep using RUAN?"], [84.8, "For one service fee, RUAN translates messages, tracks approvals and manages payments."]]},
+                {"id": 9, "start": 90, "end": 98, "short": "09 RUAN", "name": "What RUAN makes possible", "dot": "#111111", "cues": [[90, "RUAN helps hardware teams find factories in China. Both sides can work together, each in their own language."]]}
             ];
 
             const SPEEDS = [1.0, 1.5, 2.0];
@@ -2657,8 +2636,12 @@
                     setText('scene-name', scene.name);
                     const dotEl = $('scene-dot');
                     if (dotEl) dotEl.style.backgroundColor = scene.dot;
-                    setText('subtitle-text', scene.sub);
+
                 }
+                // Cues use the playback clock so jumps, pauses and replays keep the right line.
+                let caption=scene.cues[0][1];
+                for(const [start,line] of scene.cues) if(t>=start) caption=line;
+                setText('subtitle-text',caption);
                 setText('time-current', formatTime(t));
                 const subWrap = $('subtitle-wrap');
                 if (subWrap) subWrap.style.opacity = '1';
@@ -2704,32 +2687,25 @@
                     $('layer-s2').classList.add('active');
                     const dt = t - 12;
 
-                    const countProgress = Math.min(1, Math.max(0, (dt - 0.3) / 1.4));
-                    const easedCount = 1 - Math.pow(1 - countProgress, 3);
-                    const numVal = Math.round(easedCount * 60);
-                    setText('s2-stat-num', countProgress >= 1 ? '60%+' : numVal + '%');
-
-                    $('s2-bar-fill').style.width = numVal + '%';
-
-                    const denied = dt >= 2.2;
+                    const denied = dt >= 4.4;
                     const probe = $('s2-video-probe');
                     probe.classList.toggle('denied', denied);
                     setText('s2-probe-text', denied
-                        ? 'Cannot provide shop-floor video · Signal blocked'
-                        : 'Requesting live shop-floor video...');
-                    setText('s2-probe-code', denied ? 'NO_FEED' : 'REQ_CAM');
+                        ? 'The supplier can’t show you the shop floor.'
+                        : 'Waiting for a reply…');
+
 
                     const statusTag = $('s2-status-tag');
-                    setText('s2-status-tag',denied ? 'Source Unverified' : 'Verifying...');
+                    setText('s2-status-tag',denied ? 'Factory unknown' : 'Checking…');
                     statusTag.className = denied ? 'badge badge-red' : 'badge badge-slate';
 
                     $('s2-card-right').classList.toggle('shrouded', denied);
-                    $('s2-insight').classList.toggle('show', dt > 2.6);
+                    $('s2-insight').classList.toggle('show', dt > 5.1);
 
-                    $('s2-p1').classList.toggle('show', dt > 3.6);
-                    $('s2-p2').classList.toggle('show', dt > 5.6);
-                    $('s2-p3').classList.toggle('show', dt > 7.6);
-                    $('s2-p4').classList.toggle('show', dt > 9.6);
+                    $('s2-p1').classList.toggle('show', dt > 5.4);
+                    $('s2-p2').classList.toggle('show', dt > 7.0);
+                    $('s2-p3').classList.toggle('show', dt > 8.6);
+                    $('s2-p4').classList.toggle('show', dt > 10.2);
                     return;
                 }
 
